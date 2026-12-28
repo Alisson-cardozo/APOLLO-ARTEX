@@ -1,0 +1,74 @@
+/*
+label: Apollo Matrix
+value: apollo-matrix
+*/
+
+:root[data-theme-preset="apollo-matrix"] {
+  --radius: 0.625rem;
+  --background: #f1f8f3;
+  --foreground: #071a10;
+  --card: #ffffff;
+  --card-foreground: #071a10;
+  --popover: #ffffff;
+  --popover-foreground: #071a10;
+  --primary: #008f45;
+  --primary-foreground: #f4fff8;
+  --secondary: #e2f2e8;
+  --secondary-foreground: #0b2e1b;
+  --muted: #e6f3eb;
+  --muted-foreground: #3a634b;
+  --accent: #d3f5e0;
+  --accent-foreground: #06381e;
+  --destructive: #d9264b;
+  --border: #b8dcc5;
+  --input: #95c9a8;
+  --ring: #00a854;
+  --chart-1: #00a854;
+  --chart-2: #0ea5a0;
+  --chart-3: #65a30d;
+  --chart-4: #0284c7;
+  --chart-5: #d97706;
+  --sidebar: #e7f4ec;
+  --sidebar-foreground: #071a10;
+  --sidebar-primary: #008f45;
+  --sidebar-primary-foreground: #f4fff8;
+  --sidebar-accent: #d3f5e0;
+  --sidebar-accent-foreground: #06381e;
+  --sidebar-border: #b8dcc5;
+  --sidebar-ring: #00a854;
+}
+
+.dark:root[data-theme-preset="apollo-matrix"] {
+  --radius: 0.625rem;
+  --background: #040806;
+  --foreground: #e6f7ec;
+  --card: #09120d;
+  --card-foreground: #e6f7ec;
+  --popover: #0b1610;
+  --popover-foreground: #e6f7ec;
+  --primary: #00ff66;
+  --primary-foreground: #031a0c;
+  --secondary: #0f1f16;
+  --secondary-foreground: #d1f5de;
+  --muted: #0d1a13;
+  --muted-foreground: #7ca88d;
+  --accent: #102a1b;
+  --accent-foreground: #6bffa8;
+  --destructive: #ff4d6d;
+  --border: #173826;
+  --input: #1e4a32;
+  --ring: #00ff66;
+  --chart-1: #00ff66;
+  --chart-2: #10b981;
+  --chart-3: #34d399;
+  --chart-4: #22d3ee;
+  --chart-5: #a3e635;
+  --sidebar: #030705;
+  --sidebar-foreground: #d8f3e2;
+  --sidebar-primary: #00ff66;
+  --sidebar-primary-foreground: #031a0c;
+  --sidebar-accent: #0d2417;
+  --sidebar-accent-foreground: #6bffa8;
+  --sidebar-border: #143322;
+  --sidebar-ring: #00ff66;
+}

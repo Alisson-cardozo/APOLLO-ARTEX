@@ -75,6 +75,16 @@ export function ThemeBootScript() {
           return value;
         }
 
+        // One-time migration for Apollo ARTEX Matrix Dark theme default
+        try {
+          if (!window.localStorage.getItem("apollo_theme_migrated_v1")) {
+            document.cookie = "theme_mode=" + encodeURIComponent(DEFAULTS.theme_mode) + "; path=/; max-age=31536000; SameSite=Lax";
+            document.cookie = "theme_preset=" + encodeURIComponent(DEFAULTS.theme_preset) + "; path=/; max-age=31536000; SameSite=Lax";
+            document.cookie = "sidebar_variant=" + encodeURIComponent(DEFAULTS.sidebar_variant) + "; path=/; max-age=31536000; SameSite=Lax";
+            window.localStorage.setItem("apollo_theme_migrated_v1", "1");
+          }
+        } catch (e) {}
+
         var rawMode = readPreference("theme_mode", DEFAULTS.theme_mode);
         var rawPreset = readPreference("theme_preset", DEFAULTS.theme_preset);
         var rawFont = readPreference("font", DEFAULTS.font);

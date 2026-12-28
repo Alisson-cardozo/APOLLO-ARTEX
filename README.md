@@ -1,10 +1,12 @@
 <div align="center">
 
-<img src="web/public/logo.svg" width="84" alt="ARTEX logo" />
+<img src="web/public/logo.svg" width="84" alt="Apollo ARTEX logo" />
 
-# ARTEX
+# Apollo ARTEX
 
-**Autonomous penetration testing that keeps its receipts.**
+**Console Autônomo de Segurança — Tema Matrix Dark & Guias Integrados em Português.**
+
+Baseado no projeto open-source [ARTEX](https://github.com/BaaRai/ARTEX) sob licença AGPL-3.0, personalizado com identidade **Apollo ARTEX**, tema escuro preto/verde estilo Matrix, layout redesenhado e guias interativos de todas as ferramentas integradas ao painel.
 
 
 Self-hosted multi-agent offensive security. A planner explores, workers run real tools,

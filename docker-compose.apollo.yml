@@ -1,0 +1,10 @@
+# Apollo ARTEX local build overlay. Layer with docker-compose.ghcr.yml (and docker-compose.desktop.yml on Windows/macOS):
+#
+#   docker compose -f docker-compose.ghcr.yml -f docker-compose.desktop.yml -f docker-compose.apollo.yml up -d --build
+#
+services:
+  artex:
+    build:
+      context: .
+      dockerfile: Dockerfile.apollo
+    image: apollo-artex:local

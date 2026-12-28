@@ -7,6 +7,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 
 import { useShallow } from "zustand/react/shallow";
 
+import { ApolloLogo } from "@/components/apollo-logo";
 import {
   Sidebar,
   SidebarContent,
@@ -57,30 +58,35 @@ function AppSidebarInner(props: React.ComponentProps<typeof Sidebar>) {
   const collapsible = isSynced ? sidebarCollapsible : props.collapsible;
 
   return (
-    <Sidebar {...props} variant={variant} collapsible={collapsible}>
-      <SidebarHeader>
+    <Sidebar {...props} variant={variant} collapsible={collapsible} className="border-r border-primary/15">
+      <SidebarHeader className="gap-3 border-b border-primary/15 pb-3">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <Link prefetch={false} href="/function/tasks">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <picture className="contents">
-                  <source srcSet="/logo.webp" type="image/webp" />
-                  <img src="/logo.png" alt="ARTEX" width={40} height={40} className="shrink-0" />
-                </picture>
-                <span className="font-semibold text-base">{APP_CONFIG.name}</span>
+            <SidebarMenuButton
+              asChild
+              size="lg"
+              className="h-12 rounded-xl border border-primary/20 bg-primary/5 px-2.5 transition hover:border-primary/45 hover:bg-primary/10"
+            >
+              <Link prefetch={false} href="/dashboard">
+                <ApolloLogo className="size-8" />
+                <div className="grid flex-1 text-start leading-tight">
+                  <span className="apollo-glow-text truncate font-mono font-bold text-sm tracking-wide text-primary">
+                    {APP_CONFIG.name}
+                  </span>
+                  <span className="truncate font-mono text-[10px] tracking-widest text-muted-foreground">
+                    {APP_CONFIG.tagline}
+                  </span>
+                </div>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
         <CompanySwitcher />
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="px-1 py-2">
         <NavMain items={sidebarItems} />
-        {/* <NavDocuments items={data.documents} /> */}
-        {/* <NavSecondary items={data.navSecondary} className="mt-auto" /> */}
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter className="border-t border-primary/15 pt-2">
         <NavUser user={currentUser} />
       </SidebarFooter>
     </Sidebar>

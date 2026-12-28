@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 
 /* Theme preset styles: these override CSS variables based on the selected data-theme-preset */
+@import "../styles/presets/apollo-matrix.css";
 @import "../styles/presets/brutalist.css";
 @import "../styles/presets/neon.css";
 @import "../styles/presets/soft-pop.css";
@@ -292,4 +293,60 @@ html {
  */
 :root:not(.dark) .react-flow {
   color-scheme: light;
+}
+
+/* Apollo ARTEX — Matrix Cyber Console Visual Layer */
+.dark:root[data-theme-preset="apollo-matrix"] body {
+  background-color: #040806;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -12%, rgba(0, 255, 102, 0.11), transparent 68%),
+    linear-gradient(rgba(0, 255, 102, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 102, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+  background-attachment: fixed;
+}
+
+.dark:root[data-theme-preset="apollo-matrix"] [data-slot="card"] {
+  background: linear-gradient(180deg, rgba(11, 22, 16, 0.94) 0%, rgba(7, 14, 10, 0.96) 100%);
+  border-color: rgba(0, 255, 102, 0.15);
+  box-shadow: 0 1px 0 0 rgba(0, 255, 102, 0.06) inset, 0 8px 28px -16px rgba(0, 0, 0, 0.85);
+}
+
+.dark:root[data-theme-preset="apollo-matrix"] [data-slot="card"]:hover {
+  border-color: rgba(0, 255, 102, 0.28);
+}
+
+.dark:root[data-theme-preset="apollo-matrix"] [data-slot="sidebar-inner"],
+.dark:root[data-theme-preset="apollo-matrix"] [data-slot="sidebar-container"] {
+  background-color: #030705;
+}
+
+.dark:root[data-theme-preset="apollo-matrix"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark:root[data-theme-preset="apollo-matrix"] ::-webkit-scrollbar-track {
+  background: #040806;
+}
+
+.dark:root[data-theme-preset="apollo-matrix"] ::-webkit-scrollbar-thumb {
+  background: #143623;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 255, 102, 0.2);
+}
+
+.dark:root[data-theme-preset="apollo-matrix"] ::-webkit-scrollbar-thumb:hover {
+  background: #1f5536;
+}
+
+.apollo-glow-text {
+  text-shadow: 0 0 18px rgba(0, 255, 102, 0.35);
+}
+
+.apollo-matrix-grid {
+  background-image:
+    linear-gradient(rgba(0, 255, 102, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 102, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
 }

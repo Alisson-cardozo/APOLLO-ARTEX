@@ -4,8 +4,9 @@ import { useEffect, useReducer, useRef } from "react";
 
 import { useRouter } from "next/navigation";
 
-import { AlertTriangle, ShieldCheck } from "lucide-react";
+import { AlertTriangle, Cpu, ShieldCheck, Terminal } from "lucide-react";
 
+import { ApolloLogo } from "@/components/apollo-logo";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -92,34 +93,86 @@ export default function LoginPage() {
   const [agreeBefore, agreeAfter = ""] = t("I have read and agree to {terms}").split("{terms}");
 
   return (
-    <div className="flex h-dvh">
-      {/* Left panel */}
-      <div className="hidden flex-col items-center justify-center bg-primary p-12 text-center lg:flex lg:w-1/3">
-        <div className="relative flex items-center justify-center">
-          <div className="absolute size-80 rounded-full border border-primary-foreground/10" />
-          <div className="absolute size-60 rounded-full border border-primary-foreground/15" />
-          <div className="absolute size-40 rounded-full border border-primary-foreground/20" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <picture className="contents">
-            <source srcSet="/logo.webp" type="image/webp" />
-            <img src="/logo.png" alt="ARTEX" width={160} height={160} className="relative brightness-0 invert" />
-          </picture>
+    <div className="apollo-matrix-grid relative flex min-h-dvh overflow-hidden bg-background">
+      {/* Left Matrix Showcase */}
+      <div className="relative hidden flex-col justify-between border-r border-primary/20 bg-gradient-to-b from-[#04110a] via-[#030a06] to-[#020604] p-12 lg:flex lg:w-5/12">
+        <div className="pointer-events-none absolute -top-24 -left-24 size-96 rounded-full bg-primary/10 blur-3xl" />
+        <div className="relative flex items-center gap-3">
+          <ApolloLogo className="size-11" />
+          <div>
+            <div className="apollo-glow-text font-mono text-lg font-bold tracking-wider text-primary">APOLLO ARTEX</div>
+            <div className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground">CYBER COMMAND CONSOLE</div>
+          </div>
+        </div>
+
+        <div className="relative space-y-6">
+          <div className="space-y-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[11px] text-primary">
+              <span className="size-1.5 animate-pulse rounded-full bg-primary" />
+              AMBIENTE ISOLADO &amp; MULTI-AGENTE
+            </span>
+            <h1 className="font-semibold text-3xl leading-tight tracking-tight text-foreground">
+              Auditoria de segurança guiada por agentes de IA.
+            </h1>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              Planejamento automatizado, ferramentas reais em containers isolados e relatórios com evidências HTTP
+              verificáveis em uma interface clara e direta.
+            </p>
+          </div>
+
+          <div className="grid gap-3">
+            <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-card/60 p-3.5">
+              <Cpu className="mt-0.5 size-4 shrink-0 text-primary" />
+              <div className="text-xs">
+                <div className="font-semibold text-foreground">Equipe de 8 Agentes Especialistas</div>
+                <p className="mt-0.5 text-muted-foreground">
+                  Planejador, executores em sandbox, redator de relatórios e reteste automático.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-card/60 p-3.5">
+              <Terminal className="mt-0.5 size-4 shrink-0 text-primary" />
+              <div className="text-xs">
+                <div className="font-semibold text-foreground">Ferramentas Explicadas no Painel</div>
+                <p className="mt-0.5 text-muted-foreground">
+                  Cada módulo conta com guia prático em português para facilitar a operação.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-card/60 p-3.5">
+              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" />
+              <div className="text-xs">
+                <div className="font-semibold text-foreground">Escopo &amp; Controles de Segurança</div>
+                <p className="mt-0.5 text-muted-foreground">
+                  Aprovações manuais, regras de bloqueio e isolamento fail-closed por tarefa.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative font-mono text-[11px] text-muted-foreground">
+          Apollo ARTEX · Somente para ambientes autorizados
         </div>
       </div>
 
-      {/* Right panel */}
-      <div className="flex w-full items-center justify-center bg-background p-8 lg:w-2/3">
-        <div className="w-full max-w-md space-y-10 py-24 lg:py-32">
-          <div className="space-y-4 text-center">
-            <h2 className="text-2xl font-medium tracking-tight">{t("Sign in")}</h2>
-            <p className="mx-auto max-w-xl text-muted-foreground">
-              {t("Welcome back — enter your password to continue using ARTEX")}
+      {/* Right Login Card */}
+      <div className="relative flex w-full items-center justify-center p-6 lg:w-7/12">
+        <div className="w-full max-w-md rounded-2xl border border-primary/25 bg-card/90 p-8 shadow-2xl shadow-black/60 backdrop-blur-xl">
+          <div className="mb-8 space-y-3 text-center">
+            <div className="mx-auto flex justify-center lg:hidden">
+              <ApolloLogo className="size-12" />
+            </div>
+            <div className="font-mono text-[11px] tracking-[0.2em] text-primary uppercase">Apollo ARTEX</div>
+            <h2 className="text-2xl font-semibold tracking-tight">{t("Sign in")}</h2>
+            <p className="text-muted-foreground text-sm">
+              Entre com sua senha de administrador para acessar o console Apollo ARTEX.
             </p>
           </div>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="space-y-1.5">
               <Label htmlFor="username">{t("Username")}</Label>
-              <Input id="username" value="ARTEX" readOnly className="bg-muted text-muted-foreground" />
+              <Input id="username" value="ARTEX" readOnly className="bg-muted/60 font-mono text-muted-foreground" />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="password">{t("Password")}</Label>
@@ -153,7 +206,7 @@ export default function LoginPage() {
               </Label>
             </div>
             {error && <p className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" className="w-full" disabled={loading || !password || !agreed}>
+            <Button type="submit" className="mt-1 w-full font-semibold shadow-md shadow-primary/20" disabled={loading || !password || !agreed}>
               {loading ? t("Signing in...") : t("Sign in")}
             </Button>
           </form>

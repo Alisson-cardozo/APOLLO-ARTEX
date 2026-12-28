@@ -14,6 +14,14 @@ export type ResolvedThemeMode = "light" | "dark";
 
 export const THEME_PRESET_OPTIONS = [
   {
+    label: "Apollo Matrix",
+    value: "apollo-matrix",
+    primary: {
+      light: "#008f45",
+      dark: "#00ff66",
+    },
+  },
+  {
     label: t("Default"),
     value: "default",
     primary: {

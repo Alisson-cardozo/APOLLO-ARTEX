@@ -177,9 +177,10 @@ export function NavMain({ items }: NavMainProps) {
             <SidebarGroup>
               <SidebarGroupLabel
                 asChild
-                className="cursor-pointer hover:text-sidebar-foreground group-data-[collapsible=icon]:pointer-events-none"
+                className="cursor-pointer font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-primary/70 hover:text-primary group-data-[collapsible=icon]:pointer-events-none"
               >
                 <CollapsibleTrigger>
+                  <span className="me-1.5 text-primary/45">{String(group.id).padStart(2, "0")}</span>
                   {group.label}
                   <ChevronDown className="ms-auto transition-transform duration-200 group-data-[state=closed]/category:-rotate-90" />
                 </CollapsibleTrigger>
@@ -247,7 +248,18 @@ function InterceptPendingBadge() {
 function NavLinkItem({ item, isActive, showIconFallback }: NavLinkItemProps) {
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild aria-disabled={item.disabled} tooltip={item.title} isActive={isActive}>
+      <SidebarMenuButton
+        asChild
+        aria-disabled={item.disabled}
+        tooltip={item.title}
+        isActive={isActive}
+        className={cn(
+          "rounded-lg transition-all duration-150",
+          isActive
+            ? "border border-primary/35 bg-primary/12 font-medium text-primary shadow-[inset_2px_0_0_0_var(--primary)] hover:bg-primary/15 hover:text-primary"
+            : "border border-transparent hover:border-primary/15 hover:bg-primary/5",
+        )}
+      >
         <Link
           prefetch={false}
           href={item.url}
