@@ -125,8 +125,15 @@ if (typeof document !== "undefined") {
 
 export type TVars = Record<string, string | number>;
 
+function brandText(text: string): string {
+  // Replace standalone product references to ARTEX with "Apollo ARTEX" without touching
+  // env vars (ARTEX_*), HTTP headers (X-Keenable-Title: ARTEX), or strings already branded.
+  return text.replace(/(?<!Apollo )(?<!Title: )\bARTEX\b(?!_)/g, "Apollo ARTEX");
+}
+
 export function t(key: string, vars?: TVars): string {
-  const s = Object.hasOwn(dict, key) ? dict[key] : key;
+  const raw = Object.hasOwn(dict, key) ? dict[key] : key;
+  const s = brandText(raw);
   if (!vars) return s;
   return s.replace(/\{(\w+)\}/g, (m, name: string) => (Object.hasOwn(vars, name) ? String(vars[name]) : m));
 }

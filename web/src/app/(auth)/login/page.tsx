@@ -172,7 +172,12 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="space-y-1.5">
               <Label htmlFor="username">{t("Username")}</Label>
-              <Input id="username" value="ARTEX" readOnly className="bg-muted/60 font-mono text-muted-foreground" />
+              <Input
+                id="username"
+                value="Apollo ARTEX"
+                readOnly
+                className="bg-muted/60 font-mono text-muted-foreground"
+              />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="password">{t("Password")}</Label>

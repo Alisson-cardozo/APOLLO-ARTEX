@@ -113,7 +113,7 @@ export function MainContent({ children }: { children: ReactNode }) {
       <header
         className={cn(
           "flex h-14 shrink-0 items-center gap-2 border-b border-primary/20 bg-background/80 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-14",
-          "[html[data-navbar-style=sticky]_&]:sticky [html[data-navbar-style=sticky]_&]:top-0 [html[data-navbar-style=sticky]_&]:z-50 [html[data-navbar-style=sticky]_&]:overflow-hidden [html[data-navbar-style=sticky]_&]:rounded-t-[inherit] [html[data-navbar-style=sticky]_&]:backdrop-blur-xl",
+          "[html[data-navbar-style=sticky]_&]:sticky [html[data-navbar-style=sticky]_&]:top-0 [html[data-navbar-style=sticky]_&]:z-50 [html[data-navbar-style=sticky]_&]:rounded-t-[inherit] [html[data-navbar-style=sticky]_&]:backdrop-blur-xl",
         )}
       >
         <div className="flex w-full items-center justify-between gap-3 px-4 lg:px-6">
@@ -138,7 +138,7 @@ export function MainContent({ children }: { children: ReactNode }) {
               APOLLO ONLINE
             </span>
 
-            <ApolloPwaInstallButton compact />
+            <ApolloPwaInstallButton variant="topbar" />
 
             <Button
               type="button"

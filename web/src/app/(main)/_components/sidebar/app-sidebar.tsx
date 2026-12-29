@@ -8,6 +8,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 
 import { ApolloLogo } from "@/components/apollo-logo";
+import { ApolloPwaInstallButton } from "@/components/apollo-pwa-install";
 import {
   Sidebar,
   SidebarContent,
@@ -86,7 +87,8 @@ function AppSidebarInner(props: React.ComponentProps<typeof Sidebar>) {
       <SidebarContent className="px-1 py-2">
         <NavMain items={sidebarItems} />
       </SidebarContent>
-      <SidebarFooter className="border-t border-primary/15 pt-2">
+      <SidebarFooter className="gap-2 border-t border-primary/15 pt-2">
+        <ApolloPwaInstallButton variant="sidebar" />
         <NavUser user={currentUser} />
       </SidebarFooter>
     </Sidebar>
