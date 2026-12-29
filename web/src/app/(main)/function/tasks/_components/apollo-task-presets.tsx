@@ -2,109 +2,143 @@
 
 import * as React from "react";
 
-import { CheckCircle2, FileSearch, Globe, Lock, ShieldCheck, Sliders, Sparkles } from "lucide-react";
+import {
+  CheckSquare,
+  FileText,
+  Globe,
+  KeyRound,
+  Radar,
+  ShieldAlert,
+  ShoppingCart,
+  Sparkles,
+  Square,
+} from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
-export interface ApolloTaskPreset {
+export interface ApolloAuditModule {
   readonly id: string;
   readonly label: string;
   readonly category: string;
-  readonly summary: string;
-  readonly nameTemplate: (target: string) => string;
-  readonly descriptionTemplate: (target: string) => string;
-  readonly goalTemplate: (target: string) => string;
+  readonly shortDesc: string;
+  readonly descriptionLine: string;
+  readonly goalClause: string;
 }
 
 const DEFAULT_TARGET = "https://SEU-DOMINIO-AUTORIZADO.com";
 
-export const APOLLO_TASK_PRESETS: readonly ApolloTaskPreset[] = [
+export const APOLLO_AUDIT_MODULES: readonly ApolloAuditModule[] = [
   {
-    id: "owasp-geral",
-    label: "Auditoria Geral Web (OWASP)",
-    category: "COMPLETA",
-    summary: "Revisão abrangente de cabeçalhos, HTTPS, cookies, CORS e boas práticas OWASP Top 10.",
-    nameTemplate: (target) => `Auditoria Web OWASP — ${target}`,
-    descriptionTemplate: (target) =>
-      `Revisão geral de postura de segurança da aplicação web em ${target}. Avaliar configurações HTTP, proteção de sessão, exposição de informações e controles defensivos recomendados pelo guia OWASP, de forma estritamente não destrutiva.`,
-    goalTemplate: (target) =>
-      `Realizar uma auditoria defensiva completa de segurança no ambiente autorizado ${target}, verificando cabeçalhos HTTP, políticas de CORS, cookies, proteção de sessões e pontos de melhoria conforme o OWASP Top 10, sem alterar dados reais e documentando recomendações práticas de correção.`,
+    id: "reconhecimento-web",
+    label: "Reconhecimento Web",
+    category: "RECON",
+    shortDesc: "Subdomínios, endpoints, parâmetros, stack/fingerprints, diretórios e APIs internas.",
+    descriptionLine:
+      "- Reconhecimento web: mapear subdomínios, endpoints, parâmetros, fingerprints de tecnologias/stack, diretórios públicos e APIs por trás das páginas da aplicação dentro do escopo.",
+    goalClause: "mapear subdomínios, diretórios, parâmetros, stack tecnológica e APIs expostas",
   },
   {
-    id: "exposicao-arquivos",
-    label: "Exposição de Arquivos & Segredos",
-    category: "PREVENÇÃO",
-    summary: "Verifica se arquivos de configuração, logs, backups ou chaves ficaram públicos por engano.",
-    nameTemplate: (target) => `Checagem de Exposição — ${target}`,
-    descriptionTemplate: (target) =>
-      `Auditoria preventiva de exposição acidental em ${target}. Conferir se arquivos sensíveis de configuração, repositórios públicos, logs, source maps ou chaves de API aparecem acessíveis no front-end ou em rotas públicas.`,
-    goalTemplate: (target) =>
-      `Verificar de forma não destrutiva se o domínio autorizado ${target} expõe acidentalmente arquivos de configuração, backups, logs, source maps ou chaves no código público, registrando apenas os caminhos encontrados e orientações claras para restringir o acesso.`,
+    id: "vulnerabilidades-comuns",
+    label: "Vulnerabilidades Web (OWASP)",
+    category: "OWASP",
+    shortDesc:
+      "SQLi, NoSQLi, IDOR/BOLA, auth/autorização, XSS, SSRF, upload, path traversal, JWT/OAuth, CORS e segredos.",
+    descriptionLine:
+      "- Vulnerabilidades comuns (OWASP): verificar de forma não destrutiva SQLi, NoSQLi, IDOR/BOLA (isolamento entre usuários), falhas de autenticação/autorização, XSS, SSRF, validação de upload, path traversal, deserialização, mass assignment, segurança de sessão/JWT/OAuth, CORS e exposição de chaves/segredos em JS e arquivos de configuração.",
+    goalClause:
+      "identificar falhas web comuns (SQLi, NoSQLi, IDOR/BOLA, autenticação/autorização, XSS, SSRF, upload inseguro, path traversal, mass assignment, sessão/JWT/OAuth, CORS e segredos expostos)",
   },
   {
-    id: "autenticacao-acesso",
-    label: "Autenticação & Controle de Acesso",
+    id: "logica-negocio-apis",
+    label: "Lógica de Negócio & APIs",
+    category: "APIS",
+    shortDesc: "Integridade de preço/quantidade, fluxos de pagamento, reset de senha, enumeração e rate-limit.",
+    descriptionLine:
+      "- Lógica de negócio e APIs: avaliar validação no servidor de preço/quantidade, segurança dos fluxos de pagamento (em ambiente de teste), processo de recuperação/reset de senha, proteção contra enumeração de usuários e presença de rate-limit em endpoints sensíveis.",
+    goalClause:
+      "validar regras de negócio e APIs (integridade de valores/quantidades no backend, fluxos de checkout/reset de senha, prevenção de enumeração de usuários e rate-limit)",
+  },
+  {
+    id: "credenciais-acesso",
+    label: "Credenciais, Sessão & Privilégios",
     category: "ACESSO",
-    summary: "Revisa proteção de rotas administrativas, gestão de sessões, cookies e permissões.",
-    nameTemplate: (target) => `Revisão de Acesso — ${target}`,
-    descriptionTemplate: (target) =>
-      `Avaliação dos mecanismos de autenticação, autorização e proteção de áreas restritas em ${target}, utilizando exclusivamente contas de teste autorizadas e sem modificar registros de produção.`,
-    goalTemplate: (target) =>
-      `Auditar os controles de autenticação, proteção de rotas administrativas e gestão de sessões/cookies no sistema autorizado ${target}, identificando fragilidades de controle de acesso ou falta de proteção em endpoints restritos e gerando um relatório objetivo de correções.`,
+    shortDesc: "Políticas de bloqueio/rate-limit, credenciais padrão, segregação de privilégios e área admin.",
+    descriptionLine:
+      "- Credenciais e controle de acesso: verificar proteção contra tentativas repetidas de login (rate-limit/lockout), ausência de credenciais padrão de fábrica, isolamento entre papéis/privilégios e proteção de sessões e rotas administrativas usando apenas contas de teste autorizadas.",
+    goalClause:
+      "auditar proteção de credenciais, políticas contra tentativas repetidas, segregação de privilégios e segurança de sessões administrativas com contas de teste",
   },
   {
-    id: "validacao-entradas",
-    label: "Validação de Formulários & Entradas",
-    category: "APLICAÇÃO",
-    summary: "Avalia sanitização de parâmetros, validação de formulários e tratamento seguro de erros.",
-    nameTemplate: (target) => `Validação de Entradas — ${target}`,
-    descriptionTemplate: (target) =>
-      `Verificação defensiva de validação e sanitização de campos de formulário, query strings e parâmetros de API em ${target}, garantindo que entradas inesperadas sejam tratadas com segurança.`,
-    goalTemplate: (target) =>
-      `Avaliar de forma controlada e não destrutiva como formulários, parâmetros e APIs do ambiente autorizado ${target} validam e sanitizam entradas do usuário, identificando falhas de validação ou vazamento de mensagens de erro internas sem modificar nem extrair registros reais.`,
+    id: "blind-oast",
+    label: "Blind / OAST (Callbacks)",
+    category: "OAST",
+    shortDesc: "Verificação com DNSLog/callbacks controlados da plataforma para SSRF, XXE e fluxos cegos.",
+    descriptionLine:
+      "- Verificação Blind/OAST: utilizar os callbacks controlados (DNSLog/OAST) da própria plataforma para validar de forma segura e observável a proteção contra SSRF, XXE e comportamentos assíncronos/cegos.",
+    goalClause: "validar comportamentos cegos/assíncronos (SSRF, XXE e fluxos blind) via callbacks OAST/DNSLog",
   },
   {
-    id: "mapeamento-apis",
-    label: "Mapeamento de Superfície & APIs",
-    category: "INVENTÁRIO",
-    summary: "Levanta rotas públicas, subdomínios, endpoints de API e serviços ativos no escopo.",
-    nameTemplate: (target) => `Mapeamento de Ativos — ${target}`,
-    descriptionTemplate: (target) =>
-      `Inventário técnico da superfície exposta de ${target}: mapear páginas, endpoints de API, documentação pública e serviços ativos estritamente dentro do domínio informado.`,
-    goalTemplate: (target) =>
-      `Mapear de forma organizada todos os endpoints públicos, rotas web, APIs e serviços ativos pertencentes exclusivamente ao escopo autorizado ${target}, gerando um inventário completo de ativos e apontando exposições desnecessárias que devem ser fechadas.`,
-  },
-  {
-    id: "hardening-servidor",
-    label: "Hardening & Cabeçalhos HTTP",
-    category: "HARDENING",
-    summary: "Checa CSP, HSTS, X-Frame-Options, TLS, versões de servidor e limites de requisição.",
-    nameTemplate: (target) => `Revisão de Hardening — ${target}`,
-    descriptionTemplate: (target) =>
-      `Checklist de endurecimento (hardening) da infraestrutura web de ${target}: verificar cabeçalhos de segurança recomendados, TLS/SSL, cookies HttpOnly/Secure e exposição de versões de servidor.`,
-    goalTemplate: (target) =>
-      `Inspecionar a configuração de hardening do servidor autorizado ${target}, verificando presença e força dos cabeçalhos CSP, HSTS, X-Frame-Options, Referrer-Policy, flags de cookies e banners de versão expostos, entregando recomendações prontas para aplicar.`,
+    id: "prova-relatorio",
+    label: "Evidências & Relatório Técnico",
+    category: "RELATÓRIO",
+    shortDesc: "Captura de tráfego HTTP real, achados verificados com evidência, reprodução e correção.",
+    descriptionLine:
+      "- Evidências e relatório: capturar o tráfego HTTP real das requisições e respostas relevantes como evidência verificável, registrar achados comprovados com passos controlados de reprodução e incluir recomendações claras de correção.",
+    goalClause:
+      "documentar todos os achados verificados com tráfego HTTP de evidência, passos claros de reprodução e recomendações objetivas de correção",
   },
 ];
 
-function presetIcon(id: string) {
+function moduleIcon(id: string) {
   switch (id) {
-    case "exposicao-arquivos":
-      return FileSearch;
-    case "autenticacao-acesso":
-      return Lock;
-    case "mapeamento-apis":
+    case "reconhecimento-web":
       return Globe;
-    case "hardening-servidor":
-      return Sliders;
-    case "validacao-entradas":
-      return Sparkles;
+    case "vulnerabilidades-comuns":
+      return ShieldAlert;
+    case "logica-negocio-apis":
+      return ShoppingCart;
+    case "credenciais-acesso":
+      return KeyRound;
+    case "blind-oast":
+      return Radar;
+    case "prova-relatorio":
+      return FileText;
     default:
-      return ShieldCheck;
+      return Sparkles;
   }
+}
+
+function buildTaskFields(targetRaw: string, selectedIds: readonly string[]) {
+  const target = targetRaw.trim() || DEFAULT_TARGET;
+  const chosen = APOLLO_AUDIT_MODULES.filter((m) => selectedIds.includes(m.id));
+  if (chosen.length === 0) {
+    return null;
+  }
+
+  const name =
+    chosen.length === APOLLO_AUDIT_MODULES.length
+      ? `Auditoria Completa — ${target}`
+      : chosen.length === 1
+        ? `${chosen[0].label} — ${target}`
+        : `Auditoria (${chosen.length} frentes) — ${target}`;
+
+  const description = [
+    `Alvo autorizado: ${target}`,
+    "",
+    "Escopo selecionado para esta auditoria (modo controlado e não destrutivo):",
+    ...chosen.map((m) => m.descriptionLine),
+    "",
+    "Diretrizes: respeitar estritamente o domínio/escopo autorizado, não executar ações destrutivas e não alterar nem extrair dados reais de terceiros.",
+  ].join("\n");
+
+  const clauses = chosen.map((m) => m.goalClause).join("; ");
+  const goal = `Realizar auditoria de segurança controlada e não destrutiva no ambiente autorizado ${target}, com foco em: ${clauses}. Manter o escopo estritamente restrito ao alvo informado, registrar evidências verificáveis e fornecer recomendações claras de correção.`;
+
+  return { name, description, goal };
 }
 
 export function ApolloTaskPresets({
@@ -113,58 +147,109 @@ export function ApolloTaskPresets({
   readonly onSelect: (patch: { name: string; description: string; goal: string }) => void;
 }) {
   const [targetInput, setTargetInput] = React.useState("");
-  const [selectedId, setSelectedId] = React.useState<string | null>(null);
+  const [selectedIds, setSelectedIds] = React.useState<string[]>([]);
 
-  const resolvedTarget = targetInput.trim() || DEFAULT_TARGET;
+  function syncForm(nextTarget: string, nextIds: string[]) {
+    const built = buildTaskFields(nextTarget, nextIds);
+    if (built) {
+      onSelect(built);
+    }
+  }
 
-  function applyPreset(preset: ApolloTaskPreset) {
-    setSelectedId(preset.id);
-    onSelect({
-      name: preset.nameTemplate(resolvedTarget),
-      description: preset.descriptionTemplate(resolvedTarget),
-      goal: preset.goalTemplate(resolvedTarget),
-    });
+  function handleTargetChange(value: string) {
+    setTargetInput(value);
+    if (selectedIds.length > 0) {
+      syncForm(value, selectedIds);
+    }
+  }
+
+  function toggleModule(id: string) {
+    const nextIds = selectedIds.includes(id) ? selectedIds.filter((item) => item !== id) : [...selectedIds, id];
+    setSelectedIds(nextIds);
+    syncForm(targetInput, nextIds);
+  }
+
+  function selectAll() {
+    const allIds = APOLLO_AUDIT_MODULES.map((m) => m.id);
+    setSelectedIds(allIds);
+    syncForm(targetInput, allIds);
+  }
+
+  function clearAll() {
+    setSelectedIds([]);
+    onSelect({ name: "", description: "", goal: "" });
   }
 
   return (
     <div className="space-y-3 rounded-xl border border-primary/25 bg-primary/5 p-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
             <Sparkles className="size-3.5" />
-            Modelos Prontos de Auditoria
+            Construtor de Escopo &amp; Prompts Prontos
           </div>
           <p className="mt-0.5 text-muted-foreground text-xs">
-            Informe seu domínio autorizado abaixo e clique em um modelo para preencher automaticamente Nome, Descrição e
-            Objetivo (já acima de 80 caracteres).
+            Informe o alvo autorizado e marque quantas frentes quiser — Nome, Descrição e Objetivo são montados
+            automaticamente em tempo real.
           </p>
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          {selectedIds.length > 0 && (
+            <Badge
+              variant="outline"
+              className="border-primary/40 bg-primary/15 font-mono text-[10px] text-primary"
+            >
+              {selectedIds.length} {selectedIds.length === 1 ? "selecionada" : "selecionadas"}
+            </Badge>
+          )}
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={selectAll}
+            className="h-7 border-primary/30 bg-background/70 px-2 text-[11px] hover:bg-primary/15"
+          >
+            Marcar todas
+          </Button>
+          {selectedIds.length > 0 && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={clearAll}
+              className="h-7 px-2 text-[11px] text-muted-foreground hover:text-foreground"
+            >
+              Limpar
+            </Button>
+          )}
         </div>
       </div>
 
       <div className="grid gap-1.5">
         <Label htmlFor="apollo-preset-target" className="font-mono text-[11px] text-foreground/90">
-          Domínio / URL do ambiente autorizado (opcional)
+          Alvo / URL autorizada (atualiza automaticamente o prompt abaixo)
         </Label>
         <Input
           id="apollo-preset-target"
           value={targetInput}
-          onChange={(e) => setTargetInput(e.target.value)}
-          placeholder="Ex.: https://meu-site.com.br"
+          onChange={(e) => handleTargetChange(e.target.value)}
+          placeholder="Ex.: https://meu-site.com.br ou https://meu-site.com.br/conta/"
           className="h-8 bg-background/80 font-mono text-xs"
         />
       </div>
 
       <div className="grid gap-2 sm:grid-cols-2">
-        {APOLLO_TASK_PRESETS.map((preset) => {
-          const Icon = presetIcon(preset.id);
-          const active = selectedId === preset.id;
+        {APOLLO_AUDIT_MODULES.map((mod) => {
+          const Icon = moduleIcon(mod.id);
+          const active = selectedIds.includes(mod.id);
           return (
             <button
-              key={preset.id}
+              key={mod.id}
               type="button"
-              onClick={() => applyPreset(preset)}
+              aria-pressed={active}
+              onClick={() => toggleModule(mod.id)}
               className={cn(
-                "group flex flex-col items-start gap-1 rounded-lg border p-2.5 text-start transition",
+                "group flex flex-col items-start gap-1.5 rounded-lg border p-2.5 text-start transition",
                 active
                   ? "border-primary bg-primary/15 shadow-sm shadow-primary/15"
                   : "border-primary/20 bg-background/70 hover:border-primary/50 hover:bg-primary/10",
@@ -172,21 +257,22 @@ export function ApolloTaskPresets({
             >
               <div className="flex w-full items-center justify-between gap-2">
                 <span className="flex items-center gap-1.5 font-medium text-xs text-foreground group-hover:text-primary">
+                  {active ? (
+                    <CheckSquare className="size-3.5 shrink-0 text-primary" />
+                  ) : (
+                    <Square className="size-3.5 shrink-0 text-muted-foreground group-hover:text-primary" />
+                  )}
                   <Icon className="size-3.5 shrink-0 text-primary" />
-                  {preset.label}
+                  <span>{mod.label}</span>
                 </span>
-                {active ? (
-                  <CheckCircle2 className="size-3.5 shrink-0 text-primary" />
-                ) : (
-                  <Badge
-                    variant="outline"
-                    className="border-primary/30 bg-primary/10 px-1.5 py-0 font-mono text-[9px] text-primary"
-                  >
-                    {preset.category}
-                  </Badge>
-                )}
+                <Badge
+                  variant="outline"
+                  className="border-primary/30 bg-primary/10 px-1.5 py-0 font-mono text-[9px] text-primary"
+                >
+                  {mod.category}
+                </Badge>
               </div>
-              <p className="text-[11px] leading-snug text-muted-foreground">{preset.summary}</p>
+              <p className="text-[11px] leading-snug text-muted-foreground">{mod.shortDesc}</p>
             </button>
           );
         })}
