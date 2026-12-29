@@ -155,7 +155,6 @@ import type {
 import { cn } from "@/lib/utils";
 import { useActiveCompanyID } from "@/stores/company/company-store";
 
-import { ApolloTaskPresets } from "./_components/apollo-task-presets";
 import { TaskArchiveOverview } from "./_components/task-archive-overview";
 import {
   type ArchiveOperation,
@@ -3632,14 +3631,6 @@ function CreateTaskSheet({
               }}
               portalContainer={sheetContentRef}
             />
-            <ApolloTaskPresets
-              onSelect={(patch) =>
-                dispatch({
-                  type: "formFieldChanged",
-                  patch,
-                })
-              }
-            />
             <div className="grid gap-2">
               <Label htmlFor="name">{t("Name (optional)")}</Label>
               <Input
@@ -3707,17 +3698,7 @@ function CreateTaskSheet({
               </div>
             </div>
             <div className="grid gap-2">
-              <div className="flex items-center justify-between gap-2">
-                <Label htmlFor="goal">{t("Goal")}</Label>
-                <span
-                  className={cn(
-                    "font-mono text-[11px]",
-                    goal.trim().length >= 80 ? "text-primary" : "text-amber-400",
-                  )}
-                >
-                  {goal.trim().length} / 80 mín.
-                </span>
-              </div>
+              <Label htmlFor="goal">{t("Goal")}</Label>
               <Textarea
                 id="goal"
                 className="min-h-32"
