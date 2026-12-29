@@ -1,0 +1,55 @@
+{
+  "name": "Apollo ARTEX — Console de Segurança",
+  "short_name": "Apollo ARTEX",
+  "description": "Plataforma autônoma de auditoria e segurança orientada por agentes de IA",
+  "id": "/",
+  "start_url": "/dashboard/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#040806",
+  "theme_color": "#00ff66",
+  "lang": "pt-BR",
+  "categories": ["security", "developer", "utilities"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nova Tarefa",
+      "short_name": "Tarefas",
+      "url": "/function/tasks/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Vulnerabilidades",
+      "short_name": "Achados",
+      "url": "/function/findings/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Modelos LLM",
+      "short_name": "LLM",
+      "url": "/system/llm/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

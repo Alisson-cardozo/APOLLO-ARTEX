@@ -350,3 +350,19 @@ html {
     linear-gradient(90deg, rgba(0, 255, 102, 0.06) 1px, transparent 1px);
   background-size: 28px 28px;
 }
+
+/* Mobile & PWA responsiveness polish */
+@media (max-width: 767px) {
+  html,
+  body {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

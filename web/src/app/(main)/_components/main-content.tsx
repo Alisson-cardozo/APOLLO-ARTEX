@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 
 import { BookOpen, HelpCircle, Plus, X } from "lucide-react";
 
+import { ApolloPwaInstallButton } from "@/components/apollo-pwa-install";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
@@ -15,6 +16,7 @@ import { api } from "@/lib/api";
 import { getLocalStorageValue, setLocalStorageValue } from "@/lib/local-storage.client";
 import { cn } from "@/lib/utils";
 
+import { ApolloMobileBottomNav } from "./apollo-mobile-nav";
 import { ApolloHelpSheet, ApolloPageGuideBanner, useApolloGuideVisibility } from "./apollo-tool-guide";
 import { SearchDialog } from "./sidebar/search-dialog";
 import { TargetGatePostureBanner } from "./target-gate-posture-banner";
@@ -96,7 +98,8 @@ export function MainContent({ children }: { children: ReactNode }) {
         {isolationBanner}
         <TargetGatePostureBanner />
         {updateBanner}
-        {children}
+        <div className="min-h-0 flex-1 pb-20 md:pb-0">{children}</div>
+        <ApolloMobileBottomNav />
         <ApolloHelpSheet open={manualOpen} onOpenChange={setManualOpen} />
       </>
     );
@@ -129,11 +132,13 @@ export function MainContent({ children }: { children: ReactNode }) {
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <span className="hidden items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-primary xl:inline-flex">
               <span className="size-1.5 animate-pulse rounded-full bg-primary" />
               APOLLO ONLINE
             </span>
+
+            <ApolloPwaInstallButton compact />
 
             <Button
               type="button"
@@ -166,10 +171,11 @@ export function MainContent({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden p-4 has-data-[content-padding=false]:p-0 md:p-6 md:has-data-[content-padding=false]:p-0">
+      <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden p-3 pb-24 has-data-[content-padding=false]:p-0 md:p-6 md:pb-6 md:has-data-[content-padding=false]:p-0">
         <ApolloPageGuideBanner open={guideOpen} onOpenChange={setGuideOpen} onOpenManual={() => setManualOpen(true)} />
         {children}
       </div>
+      <ApolloMobileBottomNav />
       <ApolloHelpSheet open={manualOpen} onOpenChange={setManualOpen} />
     </>
   );
