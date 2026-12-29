@@ -1,0 +1,57 @@
+# Optional Apollo ARTEX Security Lab sidecar services (MobSF, OWASP ZAP, RustDesk Server).
+# Layer over docker-compose.ghcr.yml + docker-compose.desktop.yml + docker-compose.apollo.yml:
+#
+#   docker compose -f docker-compose.ghcr.yml -f docker-compose.desktop.yml -f docker-compose.apollo.yml -f docker-compose.seclab.yml --profile seclab up -d
+#
+services:
+  artex:
+    environment:
+      ARTEX_MOBSF_URL: ${ARTEX_MOBSF_URL:-http://mobsf:8000}
+      ARTEX_MOBSF_API_KEY: ${ARTEX_MOBSF_API_KEY:-}
+      ARTEX_ZAP_URL: ${ARTEX_ZAP_URL:-http://owasp-zap:8090}
+      ARTEX_ZAP_API_KEY: ${ARTEX_ZAP_API_KEY:-}
+      ARTEX_KISMET_URL: ${ARTEX_KISMET_URL:-}
+      ARTEX_OPENVAS_URL: ${ARTEX_OPENVAS_URL:-}
+      ARTEX_RUSTDESK_SERVER: ${ARTEX_RUSTDESK_SERVER:-rustdesk-hbbs:21116}
+
+  mobsf:
+    image: opensecurity/mobile-security-framework-mobsf:latest
+    profiles: ["seclab"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+  owasp-zap:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    profiles: ["seclab"]
+    command: ["zap.sh", "-daemon", "-host", "0.0.0.0", "-port", "8090", "-config", "api.addrs.addr.name=.*", "-config", "api.addrs.addr.regex=true", "-config", "api.key=${ARTEX_ZAP_API_KEY:-apollo-zap-local}"]
+    ports:
+      - "127.0.0.1:8090:8090"
+    restart: unless-stopped
+
+  rustdesk-hbbs:
+    image: rustdesk/rustdesk-server:latest
+    profiles: ["seclab"]
+    command: ["hbbs"]
+    ports:
+      - "127.0.0.1:21115:21115"
+      - "127.0.0.1:21116:21116"
+      - "127.0.0.1:21116:21116/udp"
+      - "127.0.0.1:21118:21118"
+    volumes:
+      - rustdesk_data:/root
+    restart: unless-stopped
+
+  rustdesk-hbbr:
+    image: rustdesk/rustdesk-server:latest
+    profiles: ["seclab"]
+    command: ["hbbr"]
+    ports:
+      - "127.0.0.1:21117:21117"
+      - "127.0.0.1:21119:21119"
+    volumes:
+      - rustdesk_data:/root
+    restart: unless-stopped
+
+volumes:
+  rustdesk_data:

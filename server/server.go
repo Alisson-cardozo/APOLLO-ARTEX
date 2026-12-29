@@ -38,6 +38,7 @@ import (
 	"github.com/Autumn-27/artex/llmrec"
 	"github.com/Autumn-27/artex/report"
 	"github.com/Autumn-27/artex/sandbox"
+	"github.com/Autumn-27/artex/secengine"
 	"github.com/Autumn-27/artex/server/perm"
 	"github.com/Autumn-27/artex/traffic"
 	"github.com/Autumn-27/norma/llm"
@@ -60,6 +61,7 @@ type Server struct {
 	dnslogCfgFn   func() (dnslogConfigValue, error) // optional test seam; nil reads DB setting
 	m             *Manager
 	engine        *Engine
+	secEngine     *secengine.Engine
 	ctx           context.Context
 
 	proxyChecks sync.Map // ids of the proxy pool entries being checked
@@ -1497,6 +1499,9 @@ func (s *Server) apiRoutes() *apiMux {
 	s.handle(mux, "GET /api/intercept/judge", perm.Authenticated, s.interceptGetJudgeConfig)
 	s.handle(mux, "PUT /api/intercept/judge", perm.Authenticated, s.interceptSetJudgeConfig)
 	s.handle(mux, "GET /api/intercept/judge/usage", perm.Authenticated, s.interceptJudgeUsage) // cumulative token usage of fallback approval
+
+	// Apollo Security Center & ARTEX ENGINE routes
+	s.registerSecurityCenterRoutes(mux)
 
 	return mux
 }

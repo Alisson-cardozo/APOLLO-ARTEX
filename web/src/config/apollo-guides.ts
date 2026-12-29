@@ -144,6 +144,20 @@ export const AGENTS_ROLE_GUIDE: readonly AgentRoleGuide[] = [
 
 export const PAGE_GUIDES: readonly PageGuide[] = [
   {
+    prefix: "/security-center",
+    badge: "SECURITY CENTER",
+    title: "Apollo Security Center & ARTEX ENGINE",
+    subtitle: "Gerencie integrações open source, autorizações formais, scanners reais, dispositivos e relatórios.",
+    summary:
+      "Central técnica do Apollo ARTEX com verificação real de ferramentas (Nmap, Nuclei, MobSF, ZAP, Kismet, osquery, RustDesk), registro obrigatório de autorização de escopo, análise estática de APK, postura Linux/Windows e relatórios verificáveis.",
+    steps: [
+      "Confira na aba ARTEX ENGINE quais ferramentas estão disponíveis neste ambiente.",
+      "Cadastre o alvo formalmente em Autorizações (responsável, finalidade, referência e validade).",
+      "Execute varreduras controladas nas abas Network, Web & API, Android ou Linux e exporte o relatório.",
+    ],
+    tip: "Qualquer operação fora de um alvo formalmente autorizado é bloqueada automaticamente e registrada nos logs imutáveis de auditoria.",
+  },
+  {
     prefix: "/dashboard",
     badge: "VISÃO GERAL",
     title: "Central de Comando",

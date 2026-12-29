@@ -18,6 +18,7 @@ import {
   ScrollText,
   Send,
   Settings2,
+  Shield,
   ShieldAlert,
   Sparkles,
   Target,
@@ -71,6 +72,7 @@ export const sidebarItems: NavGroup[] = [
     label: t("Overview"),
     items: [
       { id: "dashboard", title: t("Dashboard"), url: "/dashboard", icon: LayoutDashboard },
+      { id: "security-center", title: "Security Center", url: "/security-center", icon: Shield, badge: "new" },
       { id: "chat", title: t("Chat"), url: "/chat", icon: MessageSquare },
     ],
   },
