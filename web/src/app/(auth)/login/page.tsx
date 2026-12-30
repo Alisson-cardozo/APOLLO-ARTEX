@@ -105,7 +105,14 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="relative space-y-6">
+        <div className="relative space-y-5">
+          <div className="overflow-hidden rounded-2xl border border-primary/35 bg-black/60 shadow-[0_0_30px_rgba(0,255,102,0.16)]">
+            <img
+              src="/olho-de-zeus-banner.png"
+              alt="Olho de Zeus — Sistema de Segurança"
+              className="aspect-[3/2] w-full object-cover"
+            />
+          </div>
           <div className="space-y-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[11px] text-primary">
               <span className="size-1.5 animate-pulse rounded-full bg-primary" />

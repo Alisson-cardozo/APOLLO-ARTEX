@@ -32,6 +32,15 @@
       "purpose": "maskable"
     }
   ],
+  "screenshots": [
+    {
+      "src": "/olho-de-zeus-banner.png",
+      "sizes": "1536x1024",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Olho de Zeus — Console de Segurança"
+    }
+  ],
   "shortcuts": [
     {
       "name": "Nova Tarefa",
