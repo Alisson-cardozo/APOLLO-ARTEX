@@ -1,8 +1,9 @@
 // Olho de Zeus PWA Service Worker
 // Caches only immutable/static shell assets; never caches /api/ or authenticated responses.
-const CACHE_NAME = "olho-de-zeus-pwa-v3";
+const CACHE_NAME = "olho-de-zeus-pwa-v4";
 const PRECACHE_URLS = [
   "/manifest.json",
+  "/favicon.ico",
   "/logo.png",
   "/olho-de-zeus-banner.png",
   "/icon-192.png",
