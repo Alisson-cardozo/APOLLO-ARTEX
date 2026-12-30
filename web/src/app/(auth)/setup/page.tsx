@@ -77,7 +77,7 @@ export default function SetupPage() {
             <ApolloLogo className="size-14" />
           </div>
           <div className="apollo-glow-text font-mono text-xs font-bold tracking-[0.22em] text-primary uppercase">
-            APOLLO ARTEX
+            OLHO DE ZEUS
           </div>
           <h1 className="text-2xl font-semibold tracking-tight">
             {unavailable ? t("Cannot confirm initialization state") : t("Set initial password")}
@@ -87,7 +87,7 @@ export default function SetupPage() {
               ? t(
                   "The backend or database is temporarily unavailable. To avoid overwriting a password already set on this instance, setup is temporarily closed — restore the service and try again.",
                 )
-              : "Primeira vez no Apollo ARTEX? Informe o setup token dos logs do servidor e crie sua senha de administrador (mínimo 12 caracteres)."}
+              : "Primeira vez no Olho de Zeus? Informe o setup token dos logs do servidor e crie sua senha de administrador (mínimo 12 caracteres)."}
           </p>
         </div>
           {unavailable ? (

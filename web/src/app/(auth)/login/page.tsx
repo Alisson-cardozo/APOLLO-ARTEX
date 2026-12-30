@@ -100,7 +100,7 @@ export default function LoginPage() {
         <div className="relative flex items-center gap-3">
           <ApolloLogo className="size-11" />
           <div>
-            <div className="apollo-glow-text font-mono text-lg font-bold tracking-wider text-primary">APOLLO ARTEX</div>
+            <div className="apollo-glow-text font-mono text-lg font-bold tracking-wider text-primary">OLHO DE ZEUS</div>
             <div className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground">CYBER COMMAND CONSOLE</div>
           </div>
         </div>
@@ -152,7 +152,7 @@ export default function LoginPage() {
         </div>
 
         <div className="relative font-mono text-[11px] text-muted-foreground">
-          Apollo ARTEX · Somente para ambientes autorizados
+          Olho de Zeus · Somente para ambientes autorizados
         </div>
       </div>
 
@@ -163,10 +163,10 @@ export default function LoginPage() {
             <div className="mx-auto flex justify-center lg:hidden">
               <ApolloLogo className="size-12" />
             </div>
-            <div className="font-mono text-[11px] tracking-[0.2em] text-primary uppercase">Apollo ARTEX</div>
+            <div className="font-mono text-[11px] tracking-[0.2em] text-primary uppercase">Olho de Zeus</div>
             <h2 className="text-2xl font-semibold tracking-tight">{t("Sign in")}</h2>
             <p className="text-muted-foreground text-sm">
-              Entre com sua senha de administrador para acessar o console Apollo ARTEX.
+              Entre com sua senha de administrador para acessar o console Olho de Zeus.
             </p>
           </div>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -174,7 +174,7 @@ export default function LoginPage() {
               <Label htmlFor="username">{t("Username")}</Label>
               <Input
                 id="username"
-                value="Apollo ARTEX"
+                value="Olho de Zeus"
                 readOnly
                 className="bg-muted/60 font-mono text-muted-foreground"
               />

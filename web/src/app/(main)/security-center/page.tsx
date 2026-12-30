@@ -302,7 +302,7 @@ export default function SecurityCenterPage() {
     try {
       const res = await fetchJSON<{ tools: ToolItem[] }>("/security-center/tools/probe", { method: "POST" });
       setTools(res.tools ?? []);
-      toast.success("Verificação real de ferramentas concluída pelo ARTEX ENGINE.");
+      toast.success("Verificação real de ferramentas concluída pelo Motor Olho de Zeus.");
       void loadAll();
     } catch (err) {
       toast.error((err as Error).message);
@@ -507,7 +507,7 @@ export default function SecurityCenterPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `apollo-artex-report-${report.id}.md`;
+    a.download = `olho-de-zeus-report-${report.id}.md`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -522,7 +522,7 @@ export default function SecurityCenterPage() {
           <div className="flex items-center gap-2">
             <Shield className="size-5 text-primary" />
             <h1 className="apollo-glow-text font-mono text-xl font-bold tracking-tight text-foreground">
-              Apollo Security Center &amp; ARTEX ENGINE
+              Olho de Zeus — Security Center
             </h1>
           </div>
           <p className="mt-1 text-muted-foreground text-xs">
@@ -580,7 +580,7 @@ export default function SecurityCenterPage() {
         </Card>
         <Card>
           <CardHeader className="pb-1.5">
-            <CardDescription className="font-mono text-[10px] uppercase">Ferramentas ENGINE</CardDescription>
+            <CardDescription className="font-mono text-[10px] uppercase">Ferramentas Motor</CardDescription>
             <CardTitle className="font-mono text-2xl text-primary">{overview?.tools_available ?? 0}</CardTitle>
           </CardHeader>
           <CardContent className="text-[11px] text-muted-foreground">
@@ -601,7 +601,7 @@ export default function SecurityCenterPage() {
       {/* Main Modules Tabs */}
       <Tabs defaultValue="engine" className="space-y-4">
         <TabsList className="flex h-auto flex-wrap justify-start gap-1 bg-muted/50 p-1">
-          <TabsTrigger value="engine" className="gap-1.5 text-xs"><Cpu className="size-3.5" />ARTEX ENGINE</TabsTrigger>
+          <TabsTrigger value="engine" className="gap-1.5 text-xs"><Cpu className="size-3.5" />Motor Olho de Zeus</TabsTrigger>
           <TabsTrigger value="authz" className="gap-1.5 text-xs"><KeyRound className="size-3.5" />Autorizações</TabsTrigger>
           <TabsTrigger value="network" className="gap-1.5 text-xs"><Network className="size-3.5" />Network (Nmap)</TabsTrigger>
           <TabsTrigger value="web" className="gap-1.5 text-xs"><Globe className="size-3.5" />Web &amp; API</TabsTrigger>

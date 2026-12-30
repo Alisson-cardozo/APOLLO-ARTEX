@@ -73,7 +73,7 @@ export function ChangePasswordDialog({
             <DialogTitle>{t("Change password")}</DialogTitle>
             <DialogDescription>
               {descBefore}
-              <b>Apollo ARTEX</b>
+              <b>Olho de Zeus</b>
               {descAfter}
             </DialogDescription>
           </DialogHeader>

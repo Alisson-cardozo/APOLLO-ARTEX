@@ -33,11 +33,17 @@ export function ApolloLogo({ className }: { readonly className?: string }) {
         stroke="url(#apollo-shield-grad)"
         strokeWidth="2.3"
       />
+      {/* Olho de Zeus */}
       <path
-        d="M32 19L42 43H36.6L34.6 37.8H29.4L27.4 43H22L32 19ZM32 26.8L30.4 33.2H33.6L32 26.8Z"
-        fill="#00FF66"
+        d="M18 32C21.5 25.5 26.5 22.5 32 22.5C37.5 22.5 42.5 25.5 46 32C42.5 38.5 37.5 41.5 32 41.5C26.5 41.5 21.5 38.5 18 32Z"
+        fill="#03120A"
+        stroke="#00FF66"
+        strokeWidth="2.1"
+        strokeLinejoin="round"
       />
-      <circle cx="32" cy="14" r="1.8" fill="#6BFFA8" />
+      <circle cx="32" cy="32" r="5.6" fill="#0B2E1B" stroke="#00FF66" strokeWidth="1.8" />
+      <path d="M33.2 27.6L29.6 32.3H32.1L30.8 36.4L34.4 31.7H31.9L33.2 27.6Z" fill="#6BFFA8" />
+      <circle cx="32" cy="14" r="1.7" fill="#6BFFA8" />
     </svg>
   );
 }

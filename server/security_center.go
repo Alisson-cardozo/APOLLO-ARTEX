@@ -1111,7 +1111,7 @@ func (s *Server) scGenerateReport(w http.ResponseWriter, r *http.Request) {
 	}
 	_ = json.NewDecoder(r.Body).Decode(&body)
 	if strings.TrimSpace(body.Title) == "" {
-		body.Title = fmt.Sprintf("Relatório de Segurança Apollo ARTEX — %s", time.Now().Format("2006-01-02 15:04"))
+		body.Title = fmt.Sprintf("Relatório de Segurança Olho de Zeus — %s", time.Now().Format("2006-01-02 15:04"))
 	}
 
 	var totalScans, totalDevices, openVulns, critVulns, highVulns int

@@ -135,7 +135,7 @@ export function MainContent({ children }: { children: ReactNode }) {
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <span className="hidden items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-primary xl:inline-flex">
               <span className="size-1.5 animate-pulse rounded-full bg-primary" />
-              APOLLO ONLINE
+              OLHO DE ZEUS ONLINE
             </span>
 
             <ApolloPwaInstallButton variant="topbar" />

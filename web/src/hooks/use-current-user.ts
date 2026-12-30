@@ -6,18 +6,19 @@ import { auth, type CurrentUser } from "@/lib/auth";
 
 const FALLBACK: CurrentUser = {
   id: "1",
-  name: "Apollo ARTEX",
-  username: "apollo-artex",
+  name: "Olho de Zeus",
+  username: "olho-de-zeus",
   email: "Console Admin",
   avatar: "",
   role: "operator",
 };
 
 function formatDisplayUser(u: CurrentUser): CurrentUser {
-  const isDefaultName = !u.name || u.name.trim().toUpperCase() === "ARTEX";
+  const normalized = u.name?.trim().toUpperCase() ?? "";
+  const isDefaultName = !normalized || normalized === "ARTEX" || normalized === "APOLLO ARTEX";
   return {
     ...u,
-    name: isDefaultName ? "Apollo ARTEX" : u.name,
+    name: isDefaultName ? "Olho de Zeus" : u.name,
     email: u.email || "Console Admin",
   };
 }

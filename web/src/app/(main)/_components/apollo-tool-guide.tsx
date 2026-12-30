@@ -214,7 +214,7 @@ export function ApolloPageGuideBanner({
             <div className="space-y-2">
               <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
                 <Wrench className="size-3.5" />
-                Ferramentas embutidas no sandbox Apollo ARTEX
+                Ferramentas embutidas no sandbox Olho de Zeus
               </div>
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {BUILTIN_TOOLS_CATALOG.map((tool) => (
@@ -304,7 +304,7 @@ export function ApolloHelpSheet({
             </span>
             <div>
               <SheetTitle className="font-semibold text-base text-foreground">
-                Manual do Cliente — Apollo ARTEX
+                Manual do Cliente — Olho de Zeus
               </SheetTitle>
               <SheetDescription className="text-xs text-muted-foreground">
                 Guia completo de todas as ferramentas, agentes e módulos do console.
@@ -405,7 +405,7 @@ export function ApolloHelpSheet({
           >
             <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" />
             <p className="leading-relaxed">
-              <strong className="text-foreground">Uso responsável:</strong> execute auditorias no Apollo ARTEX
+              <strong className="text-foreground">Uso responsável:</strong> execute auditorias no Olho de Zeus
               exclusivamente em sistemas próprios, laboratórios locais ou ambientes com autorização formal por escrito.
             </p>
           </div>

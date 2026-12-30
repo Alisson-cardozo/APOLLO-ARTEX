@@ -126,9 +126,11 @@ if (typeof document !== "undefined") {
 export type TVars = Record<string, string | number>;
 
 function brandText(text: string): string {
-  // Replace standalone product references to ARTEX with "Apollo ARTEX" without touching
-  // env vars (ARTEX_*), HTTP headers (X-Keenable-Title: ARTEX), or strings already branded.
-  return text.replace(/(?<!Apollo )(?<!Title: )\bARTEX\b(?!_)/g, "Apollo ARTEX");
+  // Replace product references to Apollo ARTEX / ARTEX with "Olho de Zeus" without touching
+  // env vars (ARTEX_*) or HTTP headers (X-Keenable-Title: ARTEX).
+  return text
+    .replace(/\bApollo\s+ARTEX\b/gi, "Olho de Zeus")
+    .replace(/(?<!Title: )\bARTEX\b(?!_)/g, "Olho de Zeus");
 }
 
 export function t(key: string, vars?: TVars): string {

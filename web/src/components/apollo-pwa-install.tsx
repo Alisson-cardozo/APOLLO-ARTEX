@@ -145,7 +145,7 @@ export function ApolloPwaInstallButton({
           size="sm"
           disabled={installing}
           onClick={() => void handleInstallClick()}
-          title="Baixar aplicativo Apollo ARTEX no celular ou computador"
+          title="Baixar aplicativo Olho de Zeus no celular ou computador"
           className="h-8 gap-1.5 border-primary/45 bg-primary/12 px-2.5 font-medium text-xs text-primary hover:bg-primary/22 hover:text-primary"
         >
           <Smartphone className="size-3.5 shrink-0" />
@@ -160,7 +160,7 @@ export function ApolloPwaInstallButton({
               <ApolloLogo className="size-11" />
               <div>
                 <DialogTitle className="font-semibold text-base text-foreground">
-                  Baixar App — Apollo ARTEX
+                  Baixar App — Olho de Zeus
                 </DialogTitle>
                 <DialogDescription className="text-xs text-muted-foreground">
                   Instale o console em tela cheia no seu celular (Android ou iPhone) ou computador.
@@ -177,14 +177,14 @@ export function ApolloPwaInstallButton({
               </div>
               <ol className="mt-2 list-decimal space-y-1 pl-4 text-muted-foreground leading-relaxed">
                 <li>
-                  Abra o endereço do Apollo ARTEX no Chrome do celular e toque no menu{" "}
+                  Abra o endereço do Olho de Zeus no Chrome do celular e toque no menu{" "}
                   <strong className="text-foreground">⋮</strong> no canto superior direito.
                 </li>
                 <li>
                   Toque em <strong className="text-primary">Instalar aplicativo</strong> ou{" "}
                   <strong className="text-foreground">Adicionar à tela inicial</strong>.
                 </li>
-                <li>Confirme e o ícone do Apollo ARTEX ficará na tela inicial como um app nativo.</li>
+                <li>Confirme e o ícone do Olho de Zeus ficará na tela inicial como um app nativo.</li>
               </ol>
             </div>
 
@@ -201,13 +201,13 @@ export function ApolloPwaInstallButton({
               </div>
               <ol className="mt-2 list-decimal space-y-1 pl-4 text-muted-foreground leading-relaxed">
                 <li>
-                  Abra o Apollo ARTEX no <strong className="text-foreground">Safari</strong> e toque em{" "}
+                  Abra o Olho de Zeus no <strong className="text-foreground">Safari</strong> e toque em{" "}
                   <strong className="text-foreground">Compartilhar</strong> (ícone da seta para cima).
                 </li>
                 <li>
                   Role para baixo e toque em <strong className="text-primary">Adicionar à Tela de Início</strong>.
                 </li>
-                <li>Toque em Adicionar para usar o Apollo ARTEX em tela cheia.</li>
+                <li>Toque em Adicionar para usar o Olho de Zeus em tela cheia.</li>
               </ol>
             </div>
 
@@ -225,7 +225,7 @@ export function ApolloPwaInstallButton({
             <div className="flex items-start gap-2 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-[11px] text-muted-foreground">
               <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-primary" />
               <span>
-                Para abrir e instalar no celular fora deste computador, hospede o Apollo ARTEX em um servidor/VPS com{" "}
+                Para abrir e instalar no celular fora deste computador, hospede o Olho de Zeus em um servidor/VPS com{" "}
                 <strong className="text-foreground">HTTPS</strong> (exigido pelo Android/iOS para instalação direta).
               </span>
             </div>

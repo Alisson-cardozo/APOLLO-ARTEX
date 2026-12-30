@@ -116,11 +116,11 @@ var DefaultToolCatalog = []ToolSpec{
 		EndpointEnv:     "ARTEX_MOBSF_URL",
 		HealthPath:      "/",
 		Dependencies:    "Serviço Docker sidecar (docker-compose.seclab.yml) + ARTEX_MOBSF_URL e ARTEX_MOBSF_API_KEY.",
-		HardwareNotes:   "Serviço HTTP independente. A análise estática básica de APK já funciona nativamente via motor Go do Apollo ARTEX.",
+		HardwareNotes:   "Serviço HTTP independente. A análise estática básica de APK já funciona nativamente via motor Go do Olho de Zeus.",
 	},
 	{
 		Key:             "android_native",
-		Name:            "Apollo APK Static Analyzer",
+		Name:            "Olho de Zeus APK Static Analyzer",
 		Category:        "Android & Mobile",
 		RepoURL:         "https://github.com/Alisson-cardozo/APOLLO-ARTEX",
 		License:         "AGPL-3.0",
@@ -249,7 +249,7 @@ func ProbeTool(ctx context.Context, spec ToolSpec) ToolStatus {
 
 	if spec.IntegrationMode == "native_go" {
 		st.Status = "available"
-		st.Version = "apollo-built-in"
+		st.Version = "olho-de-zeus-built-in"
 		st.ExecutablePath = "embedded://android"
 		return st
 	}

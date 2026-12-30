@@ -385,7 +385,7 @@ func (e *Engine) RunWebAudit(ctx context.Context, scanID int64, target *Authoriz
 		_, _ = e.db.ExecContext(ctx, `UPDATE security_scans SET status = 'failed', error_message = $1, finished_at = now() WHERE id = $2`, err.Error(), scanID)
 		return err
 	}
-	req.Header.Set("User-Agent", "Apollo-ARTEX-SecurityAudit/1.0")
+	req.Header.Set("User-Agent", "OlhoDeZeus-SecurityAudit/1.0")
 
 	start := time.Now()
 	resp, err := client.Do(req)

@@ -14,7 +14,7 @@ export type ResolvedThemeMode = "light" | "dark";
 
 export const THEME_PRESET_OPTIONS = [
   {
-    label: "Apollo Matrix",
+    label: "Olho de Zeus Matrix",
     value: "apollo-matrix",
     primary: {
       light: "#008f45",

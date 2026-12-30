@@ -146,12 +146,12 @@ export const PAGE_GUIDES: readonly PageGuide[] = [
   {
     prefix: "/security-center",
     badge: "SECURITY CENTER",
-    title: "Apollo Security Center & ARTEX ENGINE",
+    title: "Olho de Zeus — Security Center",
     subtitle: "Gerencie integrações open source, autorizações formais, scanners reais, dispositivos e relatórios.",
     summary:
-      "Central técnica do Apollo ARTEX com verificação real de ferramentas (Nmap, Nuclei, MobSF, ZAP, Kismet, osquery, RustDesk), registro obrigatório de autorização de escopo, análise estática de APK, postura Linux/Windows e relatórios verificáveis.",
+      "Central técnica do Olho de Zeus com verificação real de ferramentas (Nmap, Nuclei, MobSF, ZAP, Kismet, osquery, RustDesk), registro obrigatório de autorização de escopo, análise estática de APK, postura Linux/Windows e relatórios verificáveis.",
     steps: [
-      "Confira na aba ARTEX ENGINE quais ferramentas estão disponíveis neste ambiente.",
+      "Confira na aba Motor Olho de Zeus quais ferramentas estão disponíveis neste ambiente.",
       "Cadastre o alvo formalmente em Autorizações (responsável, finalidade, referência e validade).",
       "Execute varreduras controladas nas abas Network, Web & API, Android ou Linux e exporte o relatório.",
     ],
@@ -163,7 +163,7 @@ export const PAGE_GUIDES: readonly PageGuide[] = [
     title: "Central de Comando",
     subtitle: "Acompanhe métricas de auditorias, achados verificados, consumo de IA e saúde do ambiente.",
     summary:
-      "Aqui você tem o resumo em tempo real de todas as operações do Apollo ARTEX: tarefas ativas, vulnerabilidades por severidade, cobertura de ativos e uso de tokens da sua API de IA.",
+      "Aqui você tem o resumo em tempo real de todas as operações do Olho de Zeus: tarefas ativas, vulnerabilidades por severidade, cobertura de ativos e uso de tokens da sua API de IA.",
     steps: [
       "Conecte sua chave de IA em Modelos LLM (menu IA & Ferramentas).",
       "Crie uma nova auditoria em Tarefas definindo somente o domínio autorizado.",
@@ -240,7 +240,7 @@ export const PAGE_GUIDES: readonly PageGuide[] = [
       "Selecione o projeto ou tarefa que deseja importar.",
       "Clique em importar para mesclar os ativos ao escopo da empresa atual.",
     ],
-    tip: "Opcional — se você não usa ScopeSentry, o Apollo ARTEX descobre os ativos automaticamente durante as tarefas.",
+    tip: "Opcional — se você não usa ScopeSentry, o Olho de Zeus descobre os ativos automaticamente durante as tarefas.",
   },
   {
     prefix: "/function/workspace",
@@ -333,7 +333,7 @@ export const PAGE_GUIDES: readonly PageGuide[] = [
     title: "Agentes Especialistas",
     subtitle: "Entenda o papel de cada agente e personalize prompts ou modelos individuais.",
     summary:
-      "O Apollo ARTEX trabalha como uma equipe coordenada de 8 agentes especializados. Todos herdam automaticamente o perfil de LLM ativo, mas você pode atribuir modelos específicos a cada papel.",
+      "O Olho de Zeus trabalha como uma equipe coordenada de 8 agentes especializados. Todos herdam automaticamente o perfil de LLM ativo, mas você pode atribuir modelos específicos a cada papel.",
     steps: [
       "Confira na lista abaixo a função exata de cada um dos 8 agentes.",
       "Deixe o modelo em 'Seguir tarefa' para usar sempre o perfil ativo padrão.",
@@ -445,7 +445,7 @@ export const PAGE_GUIDES: readonly PageGuide[] = [
     prefix: "/system/chat-bridge",
     badge: "AUTOMAÇÃO",
     title: "Integrações de Chat Bot",
-    subtitle: "Opere o Apollo ARTEX e aprove comandos diretamente por aplicativos de mensagem.",
+    subtitle: "Opere o Olho de Zeus e aprove comandos diretamente por aplicativos de mensagem.",
     summary:
       "Conecta o console a bots de chat autorizados para acompanhar tarefas e clicar em Aprovar/Bloquear pelo celular.",
     steps: [
@@ -461,7 +461,7 @@ export const PAGE_GUIDES: readonly PageGuide[] = [
     title: "Logs do Sistema",
     subtitle: "Acompanhe eventos internos do servidor, conexões do runner e diagnósticos em tempo real.",
     summary:
-      "Exibe o fluxo de logs do backend do Apollo ARTEX para acompanhar inicialização, estado dos workers, erros de API LLM e saúde da plataforma.",
+      "Exibe o fluxo de logs do backend do Olho de Zeus para acompanhar inicialização, estado dos workers, erros de API LLM e saúde da plataforma.",
     steps: [
       "Use esta tela se alguma tarefa pausar ou se uma chave de API retornar erro.",
       "Filtre por nível (INFO, WARN, ERROR) para ir direto ao ponto.",
