@@ -49,7 +49,8 @@ export async function errorMessage(r: Response, fallback: string): Promise<strin
 // Any other response is returned for the caller to read.
 export async function apiFetch(path: string, init?: RequestInit): Promise<Response> {
   const token = getToken();
-  const r = await fetch(`/api${path}`, {
+  const normalizedPath = path.startsWith("/api/") ? path : `/api${path}`;
+  const r = await fetch(normalizedPath, {
     ...init,
     credentials: "same-origin",
     redirect: "error",
