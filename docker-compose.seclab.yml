@@ -1,38 +1,78 @@
-# Optional Apollo ARTEX Security Lab sidecar services (MobSF, OWASP ZAP, RustDesk Server).
-# Layer over docker-compose.ghcr.yml + docker-compose.desktop.yml + docker-compose.apollo.yml:
+# Olho de Zeus — Optional Isolated Security Tool Sidecars
+# Keeps core container lean (Section 8: never pack every heavy scanner into one container).
 #
+# Start core + web/mobile/remote sidecars:
 #   docker compose -f docker-compose.ghcr.yml -f docker-compose.desktop.yml -f docker-compose.apollo.yml -f docker-compose.seclab.yml --profile seclab up -d
-#
+# Start SCA/SAST/Container scanner sidecars on demand:
+#   docker compose -f docker-compose.ghcr.yml -f docker-compose.desktop.yml -f docker-compose.apollo.yml -f docker-compose.seclab.yml --profile scanners up -d
+
 services:
   artex:
     environment:
       ARTEX_MOBSF_URL: ${ARTEX_MOBSF_URL:-http://mobsf:8000}
-      ARTEX_MOBSF_API_KEY: ${ARTEX_MOBSF_API_KEY:-}
       ARTEX_ZAP_URL: ${ARTEX_ZAP_URL:-http://owasp-zap:8090}
-      ARTEX_ZAP_API_KEY: ${ARTEX_ZAP_API_KEY:-}
+      ARTEX_TRIVY_URL: ${ARTEX_TRIVY_URL:-http://trivy-server:4954}
+      ARTEX_RUSTDESK_SERVER: ${ARTEX_RUSTDESK_SERVER:-rustdesk-hbbs:21116}
       ARTEX_KISMET_URL: ${ARTEX_KISMET_URL:-}
       ARTEX_OPENVAS_URL: ${ARTEX_OPENVAS_URL:-}
-      ARTEX_RUSTDESK_SERVER: ${ARTEX_RUSTDESK_SERVER:-rustdesk-hbbs:21116}
+      ARTEX_DEFECTDOJO_URL: ${ARTEX_DEFECTDOJO_URL:-}
+      ARTEX_WAZUH_URL: ${ARTEX_WAZUH_URL:-}
+      ARTEX_SCB_URL: ${ARTEX_SCB_URL:-}
 
   mobsf:
     image: opensecurity/mobile-security-framework-mobsf:latest
     profiles: ["seclab"]
     ports:
       - "127.0.0.1:8000:8000"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 2048M
     restart: unless-stopped
 
   owasp-zap:
     image: ghcr.io/zaproxy/zaproxy:stable
     profiles: ["seclab"]
-    command: ["zap.sh", "-daemon", "-host", "0.0.0.0", "-port", "8090", "-config", "api.addrs.addr.name=.*", "-config", "api.addrs.addr.regex=true", "-config", "api.key=${ARTEX_ZAP_API_KEY:-apollo-zap-local}"]
+    command:
+      - zap.sh
+      - -daemon
+      - -host
+      - 0.0.0.0
+      - -port
+      - "8090"
+      - -config
+      - api.addrs.addr.name=.*
+      - -config
+      - api.addrs.addr.regex=true
+      - -config
+      - api.key=${ARTEX_ZAP_API_KEY:-change-me-zap-key}
     ports:
       - "127.0.0.1:8090:8090"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1536M
+    restart: unless-stopped
+
+  trivy-server:
+    image: aquasec/trivy:latest
+    profiles: ["scanners"]
+    command: ["server", "--listen", "0.0.0.0:4954"]
+    ports:
+      - "127.0.0.1:4954:4954"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1024M
     restart: unless-stopped
 
   rustdesk-hbbs:
     image: rustdesk/rustdesk-server:latest
     profiles: ["seclab"]
-    command: ["hbbs"]
+    command: ["hbbs", "-r", "${RUSTDESK_RELAY_HOST:-127.0.0.1:21117}"]
     ports:
       - "127.0.0.1:21115:21115"
       - "127.0.0.1:21116:21116"
@@ -40,6 +80,11 @@ services:
       - "127.0.0.1:21118:21118"
     volumes:
       - rustdesk_data:/root
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
     restart: unless-stopped
 
   rustdesk-hbbr:
@@ -51,6 +96,11 @@ services:
       - "127.0.0.1:21119:21119"
     volumes:
       - rustdesk_data:/root
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
     restart: unless-stopped
 
 volumes:

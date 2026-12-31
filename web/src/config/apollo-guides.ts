@@ -144,6 +144,48 @@ export const AGENTS_ROLE_GUIDE: readonly AgentRoleGuide[] = [
 
 export const PAGE_GUIDES: readonly PageGuide[] = [
   {
+    prefix: "/central-ia",
+    badge: "CÉREBRO IA",
+    title: "Central de Auditoria Inteligente",
+    subtitle: "Gere planos não destrutivos com IA real, converse em contexto isolado por cliente e gere guias de correção.",
+    summary:
+      "Integra o provedor de IA ativo do Olho de Zeus diretamente aos clientes, ativos autorizados e estado real das ferramentas — sempre exigindo aprovação humana antes de executar.",
+    steps: [
+      "Cadastre o cliente, contrato e ativo autorizado em Clientes & Contratos.",
+      "Escolha a categoria e o objetivo para a IA gerar um plano estruturado sem inventar resultados.",
+      "Aprove o plano ou use o Chat Isolado por Cliente e o Assistente de Correções.",
+    ],
+    tip: "As chaves de API permanecem criptografadas no backend e nunca aparecem no frontend ou relatórios.",
+  },
+  {
+    prefix: "/clients",
+    badge: "MULTI-TENANT",
+    title: "Clientes, Contratos & Ativos",
+    subtitle: "Isolamento completo por cliente, contratos formais, parada emergencial, portal e relatórios multi-formato.",
+    summary:
+      "Centraliza empresas atendidas, termos de autorização, limites de requisições, botão de parada emergencial, fila de retestes e exportação em HTML/PDF, JSON, CSV e SARIF.",
+    steps: [
+      "Cadastre a empresa cliente e defina o prazo de retenção LGPD.",
+      "Registre o contrato/autorização formal e os ativos permitidos.",
+      "Gere o link isolado do Portal do Cliente ou exporte relatórios profissionais.",
+    ],
+    tip: "O botão PARADA EMERGENCIAL bloqueia o contrato, pausa ativos e cancela scans ativos imediatamente.",
+  },
+  {
+    prefix: "/operations",
+    badge: "OPERAÇÕES",
+    title: "Custos IA, Monitoramento & Backups",
+    subtitle: "Telemetria real de CPU/RAM/Disco/DB, consumo de tokens em llm_usage e backups verificados.",
+    summary:
+      "Acompanhe recursos reais da infraestrutura, defina limites diários e mensais de tokens por orçamento e verifique backups com integridade SHA-256.",
+    steps: [
+      "Consulte CPU, memória, armazenamento e saúde do PostgreSQL na aba Infraestrutura Real.",
+      "Defina limites de tokens e bloqueio por orçamento na aba Consumo & Custos IA.",
+      "Execute os scripts oficiais de backup e verifique o hash SHA-256 registrado.",
+    ],
+    tip: "Os custos em USD só são estimados quando você informa o preço oficial no perfil LLM — nada é inventado.",
+  },
+  {
     prefix: "/security-center",
     badge: "SECURITY CENTER",
     title: "Olho de Zeus — Security Center",

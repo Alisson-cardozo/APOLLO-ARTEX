@@ -1502,6 +1502,8 @@ func (s *Server) apiRoutes() *apiMux {
 
 	// Apollo Security Center & ARTEX ENGINE routes
 	s.registerSecurityCenterRoutes(mux)
+	// Olho de Zeus Pro AI — Multi-tenant Clients, Contracts, AI Planner, Portal, Costs & Monitor
+	s.registerProAIRoutes(mux)
 
 	return mux
 }

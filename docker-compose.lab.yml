@@ -1,0 +1,53 @@
+# Olho de Zeus — Isolated Validation Lab (Section 24)
+# Officially maintained intentionally vulnerable apps for controlled validation ONLY.
+# Bound strictly to 127.0.0.1. Never expose to public networks.
+#
+# Start with:
+#   docker compose -f docker-compose.lab.yml --profile lab up -d
+
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    profiles: ["lab"]
+    ports:
+      - "127.0.0.1:3001:3000"
+    networks:
+      - olho_lab_isolated
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    restart: unless-stopped
+
+  webgoat:
+    image: webgoat/webgoat:latest
+    profiles: ["lab"]
+    ports:
+      - "127.0.0.1:8085:8080"
+    networks:
+      - olho_lab_isolated
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1024M
+    restart: unless-stopped
+
+  dvwa:
+    image: vulnerables/web-dvwa:latest
+    profiles: ["lab"]
+    ports:
+      - "127.0.0.1:8086:80"
+    networks:
+      - olho_lab_isolated
+    deploy:
+      resources:
+        limits:
+          cpus: "0.75"
+          memory: 512M
+    restart: unless-stopped
+
+networks:
+  olho_lab_isolated:
+    driver: bridge
