@@ -144,6 +144,34 @@ export const AGENTS_ROLE_GUIDE: readonly AgentRoleGuide[] = [
 
 export const PAGE_GUIDES: readonly PageGuide[] = [
   {
+    prefix: "/osint-ngrok",
+    badge: "OSINT & NGROK",
+    title: "Central OSINT, ngrok Oficial & OAuth",
+    subtitle: "Pesquisas autorizadas de exposição digital (Sherlock/Maigret), túneis HTTPS via SDK ngrok-go e OAuth 2.0 oficial.",
+    summary:
+      "Reúne pesquisas públicas autorizadas de nomes de usuário/marcas com análise IA de falsos positivos, exposição segura apenas de aplicações locais pré-aprovadas via SDK oficial ngrok-go e consentimento OAuth oficial.",
+    steps: [
+      "Na aba Central OSINT, informe o username da marca e a finalidade autorizada para pesquisar perfis públicos reais.",
+      "Na aba Gerenciador ngrok, configure seu authtoken oficial, aprove uma aplicação local e publique o link HTTPS com expiração.",
+      "Na aba OAuth, cadastre Client ID e Client Secret oficiais para fluxos com consentimento explícito.",
+    ],
+    tip: "Por política de segurança, o gerenciador ngrok bloqueia páginas de phishing, captura de credenciais e serviços não aprovados.",
+  },
+  {
+    prefix: "/wifi-forensics",
+    badge: "WI-FI & FORENSE",
+    title: "Segurança Wi-Fi & Forense Digital",
+    subtitle: "Detecção defensiva de Evil Twin / SSID duplicado (Kismet) e análise forense real de PCAP, Suricata e Zeek.",
+    summary:
+      "Monitora redes Wi-Fi autorizadas contra pontos de acesso suspeitos ou downgrades de criptografia e realiza ingestão forense com cadeia de custódia SHA-256 para PCAP/Wireshark, Suricata eve.json e logs Zeek.",
+    steps: [
+      "Cadastre seus SSIDs/BSSIDs legítimos em Redes Autorizadas (Baseline).",
+      "Sincronize um sensor Kismet em host Linux ou valide regras em Laboratório Controlado [LAB].",
+      "Envie arquivos .pcap, eve.json ou logs Zeek na aba Forense Digital e acione a correlação por IA.",
+    ],
+    tip: "No Docker Desktop/Windows não há adaptador Wi-Fi em modo monitor; o painel informa essa limitação de hardware de forma transparente.",
+  },
+  {
     prefix: "/central-ia",
     badge: "CÉREBRO IA",
     title: "Central de Auditoria Inteligente",

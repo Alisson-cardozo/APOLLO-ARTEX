@@ -395,6 +395,64 @@ var DefaultToolCatalog = []ToolSpec{
 		Dependencies:    "Requer cluster Kubernetes com SecureCodeBox Operator + CRDs instalados + ARTEX_SCB_URL.",
 		HardwareNotes:   "Incompatível com Docker Compose puro sem Kubernetes; recomendado apenas quando implantado em cluster K8s.",
 	},
+	{
+		Key:             "sherlock",
+		Name:            "Sherlock (OSINT)",
+		Category:        "OSINT & Exposição Digital",
+		RepoURL:         "https://github.com/sherlock-project/sherlock",
+		License:         "MIT",
+		IntegrationMode: "cli_local",
+		Binary:          "sherlock",
+		VersionArgs:     []string{"--version"},
+		Dependencies:    "CLI oficial sherlock-project instalado em venv isolado (/opt/osint-venv/bin/sherlock).",
+		HardwareNotes:   "Pesquisa pública autorizada de nomes de usuário e exposição de marcas em redes sociais.",
+	},
+	{
+		Key:             "maigret",
+		Name:            "Maigret (OSINT)",
+		Category:        "OSINT & Exposição Digital",
+		RepoURL:         "https://github.com/soxoj/maigret",
+		License:         "MIT",
+		IntegrationMode: "cli_local",
+		Binary:          "maigret",
+		VersionArgs:     []string{"--version"},
+		Dependencies:    "CLI oficial maigret (opcional via container dedicado ou venv Python).",
+		HardwareNotes:   "Busca OSINT complementar em perfis públicos autorizados.",
+	},
+	{
+		Key:             "ngrok_sdk",
+		Name:            "ngrok Official Go SDK",
+		Category:        "Túneis HTTPS Autorizados",
+		RepoURL:         "https://github.com/ngrok/ngrok-go",
+		License:         "Apache-2.0",
+		IntegrationMode: "native_go",
+		Dependencies:    "SDK oficial golang.ngrok.com/ngrok v1.14.0 embutido no binário Go + authtoken configurado no painel.",
+		HardwareNotes:   "Expõe apenas aplicações locais previamente aprovadas pelo administrador com expiração automática.",
+	},
+	{
+		Key:             "zeek",
+		Name:            "Zeek Network Security Monitor",
+		Category:        "Wi-Fi & Forense de Rede",
+		RepoURL:         "https://github.com/zeek/zeek",
+		License:         "BSD-3-Clause",
+		IntegrationMode: "cli_local",
+		Binary:          "zeek",
+		VersionArgs:     []string{"--version"},
+		Dependencies:    "Sensor Zeek em host Linux ou container dedicado (parser nativo de logs Zeek já ativo no Olho de Zeus).",
+		HardwareNotes:   "Análise comportamental de tráfego e logs estruturados (conn.log, dns.log, notice.log).",
+	},
+	{
+		Key:             "suricata",
+		Name:            "Suricata IDS / IPS",
+		Category:        "Wi-Fi & Forense de Rede",
+		RepoURL:         "https://github.com/OISF/suricata",
+		License:         "GPL-2.0",
+		IntegrationMode: "cli_local",
+		Binary:          "suricata",
+		VersionArgs:     []string{"-V"},
+		Dependencies:    "Sensor Suricata em host Linux ou sidecar dedicado (parser nativo de eve.json já ativo no Olho de Zeus).",
+		HardwareNotes:   "Detecção de intrusões (IDS) e análise de alertas em tráfego autorizado.",
+	},
 }
 
 // ProbeTool inspects one tool's real runtime status without faking availability.
@@ -469,6 +527,13 @@ func ProbeTool(ctx context.Context, spec ToolSpec) ToolStatus {
 
 	if spec.Binary != "" {
 		binPath, err := exec.LookPath(spec.Binary)
+		if err != nil {
+			venvPath := "/opt/osint-venv/bin/" + spec.Binary
+			if fi, sErr := os.Stat(venvPath); sErr == nil && !fi.IsDir() {
+				binPath = venvPath
+				err = nil
+			}
+		}
 		if err == nil {
 			st.ExecutablePath = binPath
 			ver, vErr := runVersionProbe(ctx, binPath, spec.VersionArgs)

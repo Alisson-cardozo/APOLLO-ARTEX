@@ -15,6 +15,8 @@
 - **Portal do Cliente Isolado (`/portal`):** Acesso autenticado por token SHA-256 (`ozp_...`) estritamente restrito ao `client_id` emissor, com solicitação de reteste e download de relatórios.
 - **Custos IA, Monitoramento & Backups (`/operations`):** Leitura real de `llm_usage` (nunca inventa preços em USD), orçamentos diários/mensais com bloqueio opcional, telemetria real de CPU/RAM/Disco/Go/PostgreSQL e registro de backups verificados por SHA-256.
 - **Laboratório Isolado & Scripts:** `docker-compose.lab.yml` (OWASP Juice Shop, WebGoat, DVWA), `docker-compose.seclab.yml` (OWASP ZAP, MobSF, Trivy Server, RustDesk Server) e scripts `backup-olho-de-zeus.ps1` / `restore-olho-de-zeus.ps1` / `start-olho-de-zeus.ps1`.
+- **Central OSINT, ngrok Oficial & OAuth (`/osint-ngrok`):** Sherlock oficial instalado em `/opt/osint-venv/bin/sherlock`, SDK oficial `golang.ngrok.com/ngrok v1.14.0` para exposição HTTPS apenas de aplicações locais pré-aprovadas (bloqueio contra phishing/captura de credenciais e expiração TTL automática), e OAuth 2.0 oficial com proteção CSRF (`state`) para Google, Facebook, Instagram, Microsoft e GitHub.
+- **Segurança Wi-Fi & Forense Digital (`/wifi-forensics`):** Baselines autorizados de SSID/BSSID/criptografia, detecção defensiva de Evil Twin / SSID duplicado / downgrade de criptografia, sincronização Kismet real (`ARTEX_KISMET_URL`), modo explícito de Laboratório Controlado `[LAB]` (sem interceptação de credenciais), e parsers forenses reais com cadeia de custódia SHA-256 para Wireshark (`.pcap`/`.pcapng`), Suricata (`eve.json`) e logs Zeek + correlação por IA real.
 
 ## 3. Estado Real das 16 Ferramentas Oficiais
 

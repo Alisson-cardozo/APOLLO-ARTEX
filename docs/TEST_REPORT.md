@@ -28,3 +28,11 @@ Resultado: **`7/7 PASS`** (`ok github.com/Autumn-27/artex/secengine 0.008s`)
 ## 4. Teste Real de Backup & Restauração (Dry-Run)
 - `scripts/backup-olho-de-zeus.ps1`: gerado `olho-de-zeus-backup-20261231-195553.zip` (`7.966.987 bytes`, dump SQL `31.072.244 bytes`), registrado em `oz_backups`.
 - `scripts/restore-olho-de-zeus.ps1 -DryRun`: integridade **SHA-256** (`a9ea11b1d0b1c12936930f86ed0ecb979fb5a57e6c5cb6a80586d650a3563085`) validada com sucesso sem alterar o banco em produção.
+
+## 5. Validação dos Módulos OSINT, ngrok Oficial, OAuth, Wi-Fi & Forense Digital
+- `go test -v ./secengine/...`: **`11/11 PASS`** (incluindo `TestValidateOSINTUsernameAndSherlockParser`, `TestValidateApprovedLocalApp`, `TestEvaluateWifiEvilTwinAndDowngrade`, `TestParseForensicsArtifacts`).
+- **Sherlock oficial instalado e verificado ao vivo:** `docker exec artex-artex-1 /opt/osint-venv/bin/sherlock --version` → `Sherlock v0.16.2`.
+- **SDK oficial `ngrok-go`:** `golang.ngrok.com/ngrok v1.14.0` compilado no binário Go com validação rígida contra apps não aprovados ou termos de phishing.
+- **Rotas verificadas (`HTTP 200`):** `/osint-ngrok/`, `/wifi-forensics/` · **Proteção Auth (`HTTP 401`):** `/api/ext/osint/history`, `/api/ext/ngrok/state`, `/api/ext/wifi/dashboard`, `/api/ext/forensics/artifacts`.
+- **Banco de dados ao vivo:** 19 tabelas `oz_*` ativas no PostgreSQL sem alterar dados do ARTEX original.
+

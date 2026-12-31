@@ -32,5 +32,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
 
 FROM ghcr.io/baarai/artex:0.7.2
 COPY --from=build /out/artex /app/artex
-RUN chmod +x /app/artex
-LABEL org.opencontainers.image.title="Apollo ARTEX"
+RUN chmod +x /app/artex \
+ && python3 -m venv /opt/osint-venv \
+ && /opt/osint-venv/bin/pip install --no-cache-dir sherlock-project
+LABEL org.opencontainers.image.title="Olho de Zeus"

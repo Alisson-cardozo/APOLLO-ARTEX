@@ -42,3 +42,8 @@ Este documento registra as licenças, repositórios oficiais, obrigações legai
 | **JADX** | https://github.com/skylot/jadx | Apache-2.0 | CLI opcional para descompilação Android. |
 | **Apktool** | https://github.com/iBotPeaches/Apktool | Apache-2.0 | CLI opcional para recursos Android. |
 | **RustDesk / Server** | https://github.com/rustdesk/rustdesk-server | AGPL-3.0 | Sidecar Docker `hbbs`/`hbbr` com fluxo de consentimento explícito. |
+| **Sherlock** | https://github.com/sherlock-project/sherlock | MIT | CLI oficial instalado em venv isolado (`/opt/osint-venv/bin/sherlock`) para pesquisa pública autorizada de marcas. |
+| **Maigret** | https://github.com/soxoj/maigret | MIT | CLI oficial opcional para pesquisa OSINT complementar. |
+| **ngrok-go SDK** | https://github.com/ngrok/ngrok-go | Apache-2.0 | SDK oficial Go (`golang.ngrok.com/ngrok v1.14.0`) para exposição HTTPS apenas de aplicações pré-aprovadas. |
+| **Zeek** | https://github.com/zeek/zeek | BSD-3-Clause | Sensor externo em host Linux + parser nativo de logs Zeek (`conn.log`, `dns.log`, `notice.log`). |
+| **Suricata** | https://github.com/OISF/suricata | GPL-2.0 | Sensor IDS externo em host Linux + parser nativo de `eve.json`. |

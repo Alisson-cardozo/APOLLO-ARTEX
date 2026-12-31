@@ -26,6 +26,7 @@ import {
   Sparkles,
   Target,
   Terminal,
+  Wifi,
   Wrench,
 } from "lucide-react";
 
@@ -78,6 +79,8 @@ export const sidebarItems: NavGroup[] = [
       { id: "security-center", title: "Security Center", url: "/security-center", icon: Shield, badge: "new" },
       { id: "central-ia", title: "Central IA", url: "/central-ia", icon: Sparkles, badge: "new" },
       { id: "clients", title: "Clientes & Contratos", url: "/clients", icon: Building2, badge: "new" },
+      { id: "osint-ngrok", title: "OSINT & ngrok", url: "/osint-ngrok", icon: Globe, badge: "new" },
+      { id: "wifi-forensics", title: "Wi-Fi & Forense", url: "/wifi-forensics", icon: Wifi, badge: "new" },
       { id: "operations", title: "Custos & Monitor", url: "/operations", icon: Coins },
       { id: "portal", title: "Portal do Cliente", url: "/portal", icon: ExternalLink, newTab: true },
       { id: "chat", title: t("Chat"), url: "/chat", icon: MessageSquare },
