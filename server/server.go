@@ -1506,6 +1506,8 @@ func (s *Server) apiRoutes() *apiMux {
 	s.registerProAIRoutes(mux)
 	// Olho de Zeus Complementary Modules — OSINT, Official ngrok SDK, Official OAuth, Wi-Fi Security & Digital Forensics
 	s.registerExtModulesRoutes(mux)
+	// Olho de Zeus Unified Task Hub & Central Tool Registry
+	s.registerTaskHubRoutes(mux)
 
 	return mux
 }

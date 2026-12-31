@@ -36,3 +36,10 @@ Resultado: **`7/7 PASS`** (`ok github.com/Autumn-27/artex/secengine 0.008s`)
 - **Rotas verificadas (`HTTP 200`):** `/osint-ngrok/`, `/wifi-forensics/` · **Proteção Auth (`HTTP 401`):** `/api/ext/osint/history`, `/api/ext/ngrok/state`, `/api/ext/wifi/dashboard`, `/api/ext/forensics/artifacts`.
 - **Banco de dados ao vivo:** 19 tabelas `oz_*` ativas no PostgreSQL sem alterar dados do ARTEX original.
 
+## 6. Validação da Reestruturação Central de Tarefas & Registro Central de Ferramentas
+- `go test -v ./secengine/...`: **`13/13 PASS`** (`0.014s`), incluindo `TestBuildCentralToolRegistry` e `TestExtractHostAndNormalizeURL`.
+- **Rotas verificadas (`HTTP 200`):** `/central-tarefas/`, `/links/`, `/central-ia/`, `/security-center/`, `/wifi-forensics/`, `/osint-ngrok/`, `/dashboard/`.
+- **Proteção Auth (`HTTP 401`):** `/api/hub/tools`, `/api/hub/tasks`, `/api/hub/links`.
+- **Banco ao vivo:** migração `olho_de_zeus_task_hub.sql` aplicada (`oz_hub_tasks` e `oz_shared_links`), removendo dependência de cadastros comerciais e mantendo validação de autorização inline diretamente na criação da tarefa.
+
+

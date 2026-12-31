@@ -144,6 +144,34 @@ export const AGENTS_ROLE_GUIDE: readonly AgentRoleGuide[] = [
 
 export const PAGE_GUIDES: readonly PageGuide[] = [
   {
+    prefix: "/central-tarefas",
+    badge: "NOVA TAREFA",
+    title: "Central de Tarefas & Execução Unificada",
+    subtitle: "Crie tarefas manuais, inteligentes ou personalizadas usando todas as ferramentas registradas, sem cadastros comerciais.",
+    summary:
+      "Unifica o registro central de ferramentas, seleção dinâmica de ativos (URL, domínio, IP, MAC, máquina, SSID, BSSID, app, arquivo, repositório ou lab), autorização direta no formulário e painel de execução em tempo real.",
+    steps: [
+      "Escolha a modalidade: Manual, Inteligente (IA seleciona) ou Personalizada (IA ordena o fluxo).",
+      "Informe o tipo e endereço do ativo autorizado e confirme a declaração direta de autorização.",
+      "Acompanhe progresso, logs reais, achados e análise IA no painel ao lado.",
+    ],
+    tip: "Novas ferramentas integradas no backend aparecem automaticamente no Registro Central desta tela.",
+  },
+  {
+    prefix: "/links",
+    badge: "LINKS",
+    title: "Gerenciamento de Links",
+    subtitle: "Gere e revogue links temporários para relatórios, resultados de auditorias, painéis e ambientes autorizados.",
+    summary:
+      "Centraliza links compartilháveis com expiração automática, contador de acesso e revogação imediata, integrado também ao gerenciador oficial de túneis ngrok.",
+    steps: [
+      "Escolha a finalidade (relatório, resultado de auditoria, aplicação aprovada ou laboratório).",
+      "Informe o ID ou referência e o tempo de expiração em horas.",
+      "Revogue o link imediatamente assim que não for mais necessário.",
+    ],
+    tip: "Para publicar uma aplicação local via HTTPS público com SDK oficial ngrok-go, clique em Abrir Túneis ngrok.",
+  },
+  {
     prefix: "/osint-ngrok",
     badge: "OSINT & NGROK",
     title: "Central OSINT, ngrok Oficial & OAuth",

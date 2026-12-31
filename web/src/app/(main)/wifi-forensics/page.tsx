@@ -55,7 +55,13 @@ async function fetchJSON<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export default function WifiForensicsPage() {
+  const [activeTab, setActiveTab] = React.useState("wifi");
   const [loading, setLoading] = React.useState(true);
+
+  React.useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("tab");
+    if (t) setActiveTab(t);
+  }, []);
   const [wifi, setWifi] = React.useState<WifiDashboard | null>(null);
   const [artifacts, setArtifacts] = React.useState<ForensicsArtifact[]>([]);
 
@@ -214,7 +220,7 @@ export default function WifiForensicsPage() {
         </div>
       )}
 
-      <Tabs defaultValue="wifi" className="space-y-4">
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
         <TabsList className="flex h-auto flex-wrap justify-start gap-1 bg-muted/50 p-1">
           <TabsTrigger value="wifi" className="gap-1.5 text-xs"><Wifi className="size-3.5" />Redes Autorizadas &amp; Lab Evil Twin</TabsTrigger>
           <TabsTrigger value="alerts" className="gap-1.5 text-xs"><ShieldAlert className="size-3.5" />Alertas Wi-Fi ({wifi?.alerts.length ?? 0})</TabsTrigger>

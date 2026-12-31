@@ -224,7 +224,13 @@ function severityBadge(sev: string) {
 }
 
 export default function SecurityCenterPage() {
+  const [activeTab, setActiveTab] = React.useState("engine");
   const [loading, setLoading] = React.useState(true);
+
+  React.useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("tab");
+    if (t) setActiveTab(t);
+  }, []);
   const [probing, setProbing] = React.useState(false);
   const [overview, setOverview] = React.useState<OverviewData | null>(null);
   const [tools, setTools] = React.useState<ToolItem[]>([]);
@@ -599,7 +605,7 @@ export default function SecurityCenterPage() {
       </div>
 
       {/* Main Modules Tabs */}
-      <Tabs defaultValue="engine" className="space-y-4">
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
         <TabsList className="flex h-auto flex-wrap justify-start gap-1 bg-muted/50 p-1">
           <TabsTrigger value="engine" className="gap-1.5 text-xs"><Cpu className="size-3.5" />Motor Olho de Zeus</TabsTrigger>
           <TabsTrigger value="authz" className="gap-1.5 text-xs"><KeyRound className="size-3.5" />Autorizações</TabsTrigger>
